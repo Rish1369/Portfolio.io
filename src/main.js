@@ -21,8 +21,8 @@ class PortfolioApp {
   }
 
   initApp() {
-    // 1. Initialize 3D Scene
-    const canvasContainer = document.getElementById('webgl-canvas-container');
+    // 1. Initialize 3D Scene in dedicated hero stage
+    const canvasContainer = document.getElementById('hero-3d-mount') || document.getElementById('webgl-canvas-container');
     if (canvasContainer) {
       this.sceneManager = new SceneManager(canvasContainer);
     }
