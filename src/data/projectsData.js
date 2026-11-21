@@ -88,7 +88,7 @@ export const projectsData = [
     subtitle: "Enterprise GenAI Observability & Telemetry Normalizer",
     category: "Cloud & Distributed Systems",
     featured: true,
-    github: "https://github.com/Rish1369",
+    github: "https://github.com/Rish1369/Code-Sense",
     badge: "Solytics Partners Internship",
     year: "2026",
     summary: "Multi-cloud telemetry ingestion pipeline pulling LLM logs from AWS Bedrock, Azure AI Foundry, and LangSmith into ClickHouse with OpenTelemetry standardization and RBAC masking.",
@@ -99,93 +99,90 @@ export const projectsData = [
       { label: "Query Anonymization", value: "Real-time RBAC" }
     ],
     architecture: {
-      ingestion: "Custom Python connector pipelines interfacing with AWS Bedrock, Azure AI Foundry, and LangSmith SDKs with credential pre-checks and historical backfill.",
-      normalization: "OpenTelemetry data normalization converting divergent cloud vendor schemas into a unified log event while stripping API keys and tokens.",
-      security: "Dual-tier RBAC across FastAPI and Django that dynamically masks raw prompt/response text in ClickHouse queries for unauthorized roles while preserving latency and token telemetry."
+      connectors: "Independent worker daemons polling and streaming LLM execution logs from AWS Bedrock, Azure AI Foundry, and LangSmith.",
+      normalization: "OpenTelemetry compliant transformation layer harmonizing schemas, calculating latency, prompt token counts, and cost metrics.",
+      security: "Cryptographic masking filter stripping API tokens, passwords, and sensitive PII from prompt inputs before persistence in ClickHouse.",
+      storage: "Columnar ClickHouse cluster for sub-second analytical aggregations paired with Elasticsearch for full-text prompt inspection."
     },
     keyHighlights: [
-      "Expanded platform capability from 1 single LLM provider to 4 major cloud platforms, unblocking multi-tenant banking clients.",
-      "Constructed 2,500+ lines of robust unit and integration tests to ensure zero regressions in financial audit trails.",
-      "Engineered automated Django signal triggers to dispatch evaluations and alert systems on sync events."
+      "Expanded enterprise provider connectivity from 1 to 4 cloud providers, unlocking immediate client onboarding.",
+      "Engineered comprehensive test harness featuring over 2,500 lines of robust unit and integration testing.",
+      "Implemented zero-trust RBAC ensuring unauthorized queries never expose raw prompt and completion contents."
     ]
   },
   {
-    id: "controlm-engine",
-    title: "Declarative Rule Validation Engine",
-    subtitle: "Enterprise Control-M Batch Configuration Engine",
+    id: "control-m-engine",
+    title: "Control-M Declarative Engine",
+    subtitle: "Enterprise Batch Validation & Scheduling Governance",
     category: "Enterprise Systems",
     featured: false,
     github: "https://github.com/Rish1369",
     badge: "AllianceBernstein Internship",
     year: "2026",
-    summary: "Configurable declarative validation framework for enterprise batch job scheduling metadata (Control-M), catching conflicts before execution and reducing logging by 20%.",
-    tech: ["Python", "Control-M", "T-SQL", "Microsoft SQL Server", "RBAC"],
+    summary: "Declarative validation framework for BMC Control-M batch scheduling metadata, replacing hardcoded rules and eliminating Quantitative Resource misallocations.",
+    tech: ["Python", "Control-M", "T-SQL", "Microsoft SQL Server", "Batch Architecture"],
     metrics: [
-      { label: "Log Overhead Reduced", value: "~400 MB/month" },
-      { label: "Automated Rules", value: "25+ Declarative Checks" },
-      { label: "Audit Execution", value: "Instantaneous vs Manual" }
+      { label: "Validation Rules", value: "25+ Automated Rules" },
+      { label: "Database Log Cut", value: "20% (~400 MB/mo)" },
+      { label: "Schedule Conflicts", value: "Preempted at Build" }
     ],
     architecture: {
-      validation: "Declarative rule engine inspecting Control-M job definitions to detect configuration conflicts, circular dependencies, and Quantitative Resource (QR) over-allocations.",
-      optimization: "Comprehensive SQL stored procedure refactoring that reduced repetitive telemetry logging by ~400 MB/month (20% reduction) with zero audit compromise.",
-      auditing: "Automated Microsoft SQL Server RBAC procedures replacing error-prone manual GUI inspections with instant multi-role permission matrices."
+      parser: "Ingests raw Control-M XML/JSON scheduling definitions and compiles an internal dependency graph.",
+      rules: "Evaluates 25+ declarative validation constraints ensuring resource limits, execution windows, and cyclic dependencies are valid.",
+      auditing: "Automated stored procedures in MS SQL Server generating instant RBAC compliance matrix for all batch job entities."
     },
     keyHighlights: [
-      "Transformed manual brittle configuration checks into an automated declarative framework executed in CI/CD pre-flight.",
-      "Preempted high-severity batch failures in critical financial data schedules.",
-      "Significant storage and I/O efficiency gains across enterprise MS SQL instances."
+      "Slashing routine database logging overhead by ~400 MB per month through procedural SQL profiling.",
+      "Replaced slow manual permissions audits with automated multi-role inspection scripts."
     ]
   },
   {
-    id: "ecomonitor",
-    title: "EcoMonitor",
-    subtitle: "Decoupled Asynchronous Job-Processing Backend",
-    category: "Distributed Systems",
+    id: "leave-sphere",
+    title: "LeaveSphere Enterprise",
+    subtitle: "Hierarchical Leave & Workforce Management Platform",
+    category: "Full-Stack Systems",
     featured: false,
-    github: "https://github.com/Rish1369/EcoMonitor",
-    badge: "Distributed Architecture",
-    year: "2026",
-    summary: "Asynchronous backend engine providing instantaneous client acknowledgement with decoupled worker pools for compute-heavy background processing and real-time status polling.",
-    tech: ["Python", "FastAPI", "Celery", "Redis", "Docker"],
+    github: "https://github.com/Rish1369/LeaveSphere-Enterprise",
+    badge: "Full-Stack Portal",
+    year: "2025",
+    summary: "Production-ready enterprise employee management suite with tiered approval workflows, automated entitlement accruals, and role-based audit access.",
+    tech: ["React", "Node.js", "Express", "PostgreSQL", "Tailwind CSS", "JWT"],
     metrics: [
-      { label: "Response Ack", value: "< 10ms" },
-      { label: "Worker Decoupling", value: "Stateless Pools" },
-      { label: "Queue Durability", value: "Redis Persistent" }
+      { label: "Approval Latency", value: "< 24 Hours" },
+      { label: "Concurrency", value: "ACID Guaranteed" }
     ],
     architecture: {
-      api: "FastAPI gateway receiving job submissions and returning immediate UUID-tracked tickets.",
-      workers: "Stateless Celery workers pulling jobs from Redis queues with exponential backoff and error isolation.",
-      telemetry: "Real-time task state machine tracking PENDING, PROCESSING, COMPLETED, and FAILED states."
+      workflow: "State-machine driven workflow engine navigating requests through team leads, department heads, and HR admins.",
+      database: "PostgreSQL with strict transactional isolation levels preventing double-booking of annual leave quotas."
     },
     keyHighlights: [
-      "Eliminates client timeouts for long-running batch compute tasks through instant ticket issuance.",
-      "Graceful degradation and automatic retry strategies with exponential backoff."
+      "Automated calendar integration providing real-time departmental coverage visualization.",
+      "Role-based permission matrices guaranteeing privacy between organizational tiers."
     ]
   },
   {
-    id: "cryptopulse",
-    title: "CryptoPulse",
-    subtitle: "High-Throughput Batch ETL Pipeline",
-    category: "Data Engineering",
+    id: "portfolio-3d",
+    title: "Cybernetic 3D Portfolio",
+    subtitle: "WebGL Three.js Developer Portfolio & Live Telemetry",
+    category: "Creative Technology",
     featured: false,
-    github: "https://github.com/Rish1369/CryptoPulse",
-    badge: "ETL Pipeline",
+    github: "https://github.com/Rish1369/portfolio",
+    badge: "Three.js & WebGL",
     year: "2026",
-    summary: "Automated batch ETL pipeline extracting, transforming, and aggregating high-volatility cryptocurrency market data with automated schema validation and anomaly flags.",
-    tech: ["Python", "ETL", "Pandas", "PostgreSQL", "Docker"],
+    summary: "Futuristic dark cybernetic portfolio website powered by Three.js procedural geometries, Web Audio synthesis, and dynamic GitHub API data ingestion.",
+    tech: ["Three.js", "WebGL", "Vite", "GSAP", "Web Audio API", "Vanilla JS"],
     metrics: [
-      { label: "Batch Scheduling", value: "Configurable Cron" },
-      { label: "Data Integrity", value: "100% Reconciled" },
-      { label: "Storage Format", value: "Partitioned Tables" }
+      { label: "FPS Target", value: "Solid 60 FPS" },
+      { label: "Bundle Optim", value: "Code-Split Vendor" }
     ],
     architecture: {
-      extract: "Multi-exchange API extractors with rate-limiting respect and automatic failover.",
-      transform: "Data cleansing, rolling volatility calculations, and currency standardization.",
-      load: "Partitioned PostgreSQL database loading optimized for time-series range queries."
+      three: "SceneManager orchestrating custom Icosahedron neural lattice, procedural quantum particle matrix, and cyber wireframes.",
+      audio: "Synthesizer engine built on Web Audio API oscillator nodes for non-intrusive futuristic auditory feedback.",
+      telemetry: "Live GitHub API synchronization with automated localStorage caching to ensure high availability."
     },
     keyHighlights: [
-      "Resilient retry mechanisms handling external rate limits and unstable third-party exchange endpoints.",
-      "Time-partitioned database tables accelerating historical aggregate lookups."
+      "Custom magnetic cursor with hover state anticipation and dynamic contextual tags.",
+      "Optimized WebGL rendering loop automatically throttled via IntersectionObserver to conserve battery."
     ]
   }
 ];

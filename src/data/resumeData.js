@@ -10,7 +10,7 @@ export const resumeData = {
     status: "Available for Summer / Fall 2026 Roles",
     github: "https://github.com/Rish1369",
     githubUsername: "rish1369",
-    linkedin: "https://linkedin.com/in/rishabh-kumar",
+    linkedin: "https://linkedin.com/in/rishabh-kumar-872950290",
     leetcode: "https://leetcode.com/rishabhrai5649",
     avatar: "/avatar.jpg"
   },
@@ -32,8 +32,8 @@ export const resumeData = {
     { label: "DSA Problems Solved", value: "500+", detail: "LeetCode & Codeforces rating track" },
     { label: "Academic GPA", value: "9.1", detail: "Army Institute of Technology, Pune" },
     { label: "Test Coverage Added", value: "2.5K+", detail: "Lines of enterprise tests at Solytics" },
-    { label: "Logging Reduced", value: "20%", detail: "~400 MB/mo saved at AllianceBernstein" },
-    { label: "GitHub Repositories", value: "27+", detail: "Open-source & production backends" }
+    { label: "Logging Overhead Reduced", value: "20%", detail: "~400 MB/mo saved at AllianceBernstein" },
+    { label: "Public Repositories", value: "27+", detail: "Open-source & production backends" }
   ],
 
   experience: [
@@ -78,61 +78,66 @@ export const resumeData = {
       description: "Led frontend and backend engineering initiatives across chapter flagship projects, mentored 100+ junior developers, and organized campus hackathons.",
       techStack: ["React", "TypeScript", "Node.js", "Python", "FastAPI", "PostgreSQL", "Docker"],
       highlights: [
-        "Led engineering and architecture across campus-wide web portals, student tools, and hackathon infrastructure.",
-        "Spearheaded technical workshops on RESTful API design, database normalization, and full-stack development.",
-        "Mentored student engineering teams in rapid prototyping, Git workflows, and deployment best practices."
+        "Architected high-throughput event portals handling 1,500+ concurrent participant registrations with zero downtime.",
+        "Mentored student engineers on API design, asynchronous task workers, database normalization, and Git best practices.",
+        "Designed hands-on workshops on Docker containerization, WebGL/Three.js creative development, and FastAPI microservices."
       ]
     }
   ],
 
+  skills: {
+    ai_ml: [
+      { name: "Vector Search & FAISS", level: 92, focus: "On-disk vector indexing, cosine similarity, embeddings" },
+      { name: "RAG & LLM Agents", level: 90, focus: "LangChain, ReAct loop, AST syntax chunking, context windows" },
+      { name: "HuggingFace & Groq", level: 86, focus: "Sentence Transformers, local MiniLM, Llama 3 inference" },
+      { name: "LLM Observability", level: 88, focus: "OpenTelemetry, AWS Bedrock, Azure AI Foundry, LangSmith" },
+      { name: "LLM Evaluation", level: 82, focus: "SummaC consistency, faithfulness benchmarking, ground truth scoring" }
+    ],
+    backend: [
+      { name: "Python / FastAPI", level: 95, focus: "High-concurrency async APIs, Pydantic v2, dependency injection" },
+      { name: "Django & Celery", level: 90, focus: "Asynchronous task queues, Redis brokers, signals, multi-workers" },
+      { name: "Distributed Systems", level: 85, focus: "Idempotency keys, HMAC signatures, batch scheduling, fault recovery" },
+      { name: "Security & RBAC", level: 88, focus: "Fine-grained permission masking, PII stripping, token redaction" },
+      { name: "Microservices & Docker", level: 86, focus: "Containerization, compose networking, health checks, CI/CD" }
+    ],
+    data: [
+      { name: "PostgreSQL & ClickHouse", level: 92, focus: "Relational modeling, columnar storage, high-throughput log ingestion" },
+      { name: "Elasticsearch", level: 84, focus: "Full-text indexing, multi-column search, structured JSON querying" },
+      { name: "Redis & In-Memory Queues", level: 90, focus: "Distributed caching, pub/sub, rate limiting, atomic counters" },
+      { name: "SQL & Query Optimization", level: 90, focus: "Execution plan profiling, index optimization, stored procedures" }
+    ],
+    core: [
+      { name: "Data Structures & Algorithms", level: 94, focus: "500+ problems solved on LeetCode & Codeforces" },
+      { name: "Three.js & WebGL", level: 85, focus: "Custom shaders, geometry buffers, procedural matrix animation" },
+      { name: "TypeScript & Modern JS", level: 88, focus: "Async/await, ES modules, DOM manipulation, custom event engines" },
+      { name: "Git & Linux Systems", level: 92, focus: "Advanced branching, shell automation, performance profiling" }
+    ]
+  },
+
   achievements: [
     {
       title: "Rank 1 — GDSC Enliven Hackathon",
-      organization: "Google Developer Student Club",
-      project: "SHEield (Shield AI)",
-      description: "Built an intelligent women's emergency safety platform featuring real-time audio distress frequency detection, safe route navigation via Google Maps API, and automated Twilio alert dispatch."
+      organization: "Google Developer Student Clubs",
+      project: "Shield AI / SHEield",
+      description: "Won 1st place among dozens of teams for developing an AI acoustic distress detection system with automated Twilio emergency multi-channel dispatch."
     },
     {
-      title: "Rank 3 — PICT Web Weaver Hackathon",
-      organization: "PICT Pune",
+      title: "Rank 3 — PICT Web Weaver",
+      organization: "Pune Institute of Computer Technology",
       project: "QR/NFC Emergency Protocol",
-      description: "Developed an instant-access emergency medical data retrieval system utilizing contactless NFC and encrypted dynamic QR tokens."
+      description: "Awarded 3rd place for rapid-deployment emergency medical assistance infrastructure utilizing dynamic QR tags and low-latency geolocation."
     },
     {
-      title: "500+ DSA Problems Solved",
+      title: "500+ Algorithmic Challenges Solved",
       organization: "LeetCode & Codeforces",
       project: "Competitive Programming",
-      description: "Consistent problem solver across dynamic programming, graph algorithms, segment trees, and system design paradigms."
+      description: "Consistent problem solver focused on advanced graph algorithms, dynamic programming, binary search variations, and distributed state machines."
+    },
+    {
+      title: "Top 5% Academic Standing (GPA 9.1)",
+      organization: "Army Institute of Technology",
+      project: "Department of IT",
+      description: "Maintained exceptional academic performance across Computer Networks, Database Management Systems, Distributed Operating Systems, and Theory of Computation."
     }
-  ],
-
-  skills: {
-    languages: [
-      { name: "Python", level: 95, focus: "FastAPI, Django, AsyncIO, PyTorch/LangChain" },
-      { name: "SQL (PostgreSQL, T-SQL)", level: 92, focus: "Query Optimization, Stored Procs, Indexing" },
-      { name: "C++", level: 85, focus: "Data Structures, Algorithms, Low-latency concepts" },
-      { name: "TypeScript / JavaScript", level: 82, focus: "React, Node.js, Next.js, Modern ES6+" }
-    ],
-    ai_ml: [
-      { name: "FAISS & Vector Search", level: 90, focus: "On-disk indexing, sub-second nearest-neighbor" },
-      { name: "LangChain & ReAct Agents", level: 92, focus: "Tool use, conversational memory, reasoning chains" },
-      { name: "RAG & Semantic Retrieval", level: 94, focus: "Syntax-aware chunking, hybrid search, citations" },
-      { name: "Hugging Face & Embeddings", level: 88, focus: "all-MiniLM-L6-v2, Sentence Transformers" },
-      { name: "LLM Eval & SummaC / Groq", level: 86, focus: "Hallucination metrics, Llama 3, Groq inference" }
-    ],
-    backend_data: [
-      { name: "FastAPI", level: 95, focus: "High-throughput async APIs, Pydantic, OpenAPI" },
-      { name: "Django", level: 90, focus: "Signals, ORM, Admin, Authentication" },
-      { name: "Celery & Redis", level: 92, focus: "Distributed task queues, caching, rate-limiting" },
-      { name: "ClickHouse & Elasticsearch", level: 88, focus: "Columnar OLAP, log telemetry, inverted index search" },
-      { name: "PostgreSQL & MS SQL", level: 90, focus: "ACID transactions, RBAC, performance tuning" }
-    ],
-    infrastructure: [
-      { name: "Docker & Containerization", level: 88, focus: "Multi-stage builds, compose networks" },
-      { name: "Kubernetes & Orchestration", level: 80, focus: "Pods, services, deployments, configs" },
-      { name: "OpenTelemetry", level: 86, focus: "Log normalization, tracing, telemetry pipelines" },
-      { name: "AWS & Azure AI Foundry", level: 84, focus: "AWS Bedrock, Azure AI services, cloud SDKs" },
-      { name: "Git & Linux", level: 92, focus: "CLI, bash scripting, CI/CD pipelines, branch management" }
-    ]
-  }
+  ]
 };

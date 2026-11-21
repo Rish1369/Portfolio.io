@@ -9,6 +9,18 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
-    sourcemap: true
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/three')) {
+            return 'vendor-three';
+          }
+          if (id.includes('node_modules/gsap') || id.includes('node_modules/canvas-confetti')) {
+            return 'vendor-anim';
+          }
+        }
+      }
+    }
   }
 });

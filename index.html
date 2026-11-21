@@ -3,16 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Rishabh Kumar — Backend Systems & AI Engineer | Three.js Portfolio</title>
+  <title>Rishabh Kumar — Backend Systems &amp; AI Engineer | Three.js Portfolio</title>
   
-  <meta name="description" content="Portfolio of Rishabh Kumar, Backend Systems & AI Engineer specializing in distributed architectures, high-throughput telemetry, and LLM reasoning agents." />
+  <meta name="description" content="Portfolio of Rishabh Kumar, Backend Systems &amp; AI Engineer specializing in distributed architectures, high-throughput telemetry, and LLM reasoning agents." />
   <meta name="theme-color" content="#07080a" />
+  <link rel="canonical" href="https://rishabhkumar.dev/" />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Rishabh Kumar — Backend Systems & AI Engineer" />
-  <meta property="og:description" content="Portfolio showcasing distributed backends, LLM agents, and Three.js 3D interactive graphics." />
+  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rishabhkumar.dev/" />
+  <meta property="og:title" content="Rishabh Kumar — Backend Systems &amp; AI Engineer" />
+  <meta property="og:description" content="Interactive 3D developer portfolio showcasing distributed backends, LLM agents, and Three.js WebGL graphics." />
   <meta property="og:image" content="/avatar.jpg" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://rishabhkumar.dev/" />
+  <meta name="twitter:title" content="Rishabh Kumar — Backend Systems &amp; AI Engineer" />
+  <meta name="twitter:description" content="Interactive 3D developer portfolio showcasing distributed backends, LLM agents, and Three.js WebGL graphics." />
+  <meta name="twitter:image" content="/avatar.jpg" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Rishabh Kumar",
+    "jobTitle": "Backend Systems & AI Engineer",
+    "url": "https://rishabhkumar.dev",
+    "email": "rishabhrai5649@gmail.com",
+    "sameAs": [
+      "https://github.com/Rish1369",
+      "https://linkedin.com/in/rishabh-kumar-872950290",
+      "https://leetcode.com/rishabhrai5649"
+    ],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Army Institute of Technology, Pune"
+    },
+    "knowsAbout": [
+      "Distributed Backend Systems",
+      "FastAPI",
+      "Python",
+      "ClickHouse",
+      "OpenTelemetry",
+      "Three.js WebGL",
+      "LLM Observability",
+      "PostgreSQL"
+    ]
+  }
+  </script>
+
+  <!-- Preconnect and Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700;800&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -22,6 +67,9 @@
   <link rel="stylesheet" href="/src/styles/components.css" />
 </head>
 <body class="loading">
+
+  <!-- Accessibility Skip Link -->
+  <a href="#hero" class="skip-link">Skip to main content</a>
 
   <!-- ========================================================================
        WALK-IN PRELOADER (Inspired by Akib Zawayed Reference)
@@ -40,7 +88,7 @@
       <div class="preloader__bar">
         <div class="preloader__bar-fill"></div>
       </div>
-      <div class="preloader__status">> BOOTING WEBGL CORE ENGINE...</div>
+      <div class="preloader__status">&gt; BOOTING WEBGL CORE ENGINE...</div>
     </div>
 
     <div class="preloader__bottom">
@@ -86,10 +134,47 @@
         <span>Connect</span>
         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
       </a>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" data-cursor-label="Menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
     </div>
   </header>
 
-  <main>
+  <!-- ========================================================================
+       MOBILE NAVIGATION DRAWER
+       ======================================================================== -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="mobile-drawer__backdrop" id="mobile-drawer-backdrop"></div>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__head">
+        <div class="mobile-drawer__brand">
+          <span class="nav__logo-mark">RK</span>
+          <span>Rishabh Kumar</span>
+        </div>
+        <button class="mobile-drawer__close" id="mobile-drawer-close" aria-label="Close navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <nav class="mobile-drawer__nav">
+        <a href="#about" class="mobile-drawer__link">About <span>↗</span></a>
+        <a href="#expertise" class="mobile-drawer__link">Expertise <span>↗</span></a>
+        <a href="#projects" class="mobile-drawer__link">Selected Works <span>↗</span></a>
+        <a href="#experience" class="mobile-drawer__link">Experience <span>↗</span></a>
+        <a href="#github" class="mobile-drawer__link">Live Tracker <span>↗</span></a>
+        <a href="#contact" class="mobile-drawer__link">Contact <span>↗</span></a>
+      </nav>
+      <div class="mobile-drawer__footer">
+        <a href="/Rishabh_Resume.pdf" download="Rishabh_Kumar_Resume.pdf" class="btn btn--primary" style="width: 100%; justify-content: center;">
+          <span>Download Resume (PDF)</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
     <!-- ======================================================================
          HERO SECTION (Refined Balanced Editorial & 3D Stage Grid)
          ====================================================================== -->
@@ -100,7 +185,7 @@
           <div class="hero__col-text">
             <!-- Live Status Row -->
             <div class="hero__status-bar">
-              <div class="badge badge--cyan">
+              <div class="badge badge--cyan" id="hero-availability-badge">
                 <span class="pulse-indicator"></span>
                 <span>Available for Summer / Fall 2026 Roles</span>
               </div>
@@ -125,13 +210,13 @@
             </div>
 
             <p class="hero__lead">
-              Information Technology undergraduate at <strong>Army Institute of Technology, Pune</strong>. Former software engineering intern at <strong>AllianceBernstein</strong> and backend intern at <strong>Solytics Partners</strong>. Web Lead at GDSC.
+              Information Technology undergraduate at <strong>Army Institute of Technology, Pune</strong>. Former software engineering intern at <strong>AllianceBernstein</strong> and backend intern at <strong>Solytics Partners</strong>. Web Development Lead at GDSC.
             </p>
 
-            <!-- Compact Credibility Metric Chips -->
+            <!-- Compact Credibility Metric Chips (Deduplicated systems metrics) -->
             <div class="hero__trust-strip">
               <div class="trust-chip">
-                <strong>500+</strong> <span>DSA Solved</span>
+                <strong>&lt; 15ms</strong> <span>P99 Engine</span>
               </div>
               <div class="trust-chip__sep">•</div>
               <div class="trust-chip">
@@ -168,26 +253,26 @@
 
           <!-- Right Column: Interactive 3D Stage -->
           <div class="hero__col-visual">
-            <div class="hero__viewport-card">
+            <div class="hero__viewport-card" id="hero-viewport-card">
               <!-- Corner Crosshairs -->
               <span class="hud-crosshud tl">+</span>
               <span class="hud-crosshud tr">+</span>
               <span class="hud-crosshud bl">+</span>
               <span class="hud-crosshud br">+</span>
 
-              <!-- Top HUD info -->
+              <!-- Top HUD info (Dynamic telemetry) -->
               <div class="hud-bar-top">
-                <span class="hud-pill"><span class="pulse-indicator"></span> THREE.JS CORE</span>
-                <span class="hud-sub">CLICK &amp; DRAG 3D</span>
+                <span class="hud-pill" id="hero-telemetry-mode"><span class="pulse-indicator"></span> THREE.JS CORE</span>
+                <span class="hud-sub" id="hero-telemetry-nodes">14.2K NODES</span>
               </div>
 
               <!-- 3D Canvas Mount Point -->
               <div id="hero-3d-mount" class="hero__3d-mount" data-cursor-label="Drag 3D"></div>
 
-              <!-- Bottom HUD info -->
+              <!-- Bottom HUD info (Dynamic FPS) -->
               <div class="hud-bar-bottom">
                 <span class="hud-label">TELEMETRY: ACTIVE</span>
-                <span class="hud-val">60 FPS • INTERACTIVE</span>
+                <span class="hud-val" id="hero-telemetry-fps">60 FPS • INTERACTIVE</span>
               </div>
             </div>
 
@@ -216,7 +301,7 @@
           <h2 class="sec-head__title">Building Software That Does Not Break Under Pressure.</h2>
         </div>
 
-        <div class="about__grid">
+        <div class="about__grid reveal-on-scroll">
           <!-- Text Narrative -->
           <div class="about__text">
             <p>
@@ -286,13 +371,13 @@
         <!-- Category Tabs -->
         <div class="skills__tabs">
           <button class="skills__tab-btn active" data-category="ai_ml">AI &amp; LLM Systems</button>
-          <button class="skills__tab-btn" data-category="backend_data">Backend &amp; Distributed</button>
-          <button class="skills__tab-btn" data-category="languages">Languages &amp; Core</button>
-          <button class="skills__tab-btn" data-category="infrastructure">Cloud &amp; Infrastructure</button>
+          <button class="skills__tab-btn" data-category="backend">Backend &amp; Distributed</button>
+          <button class="skills__tab-btn" data-category="data">Databases &amp; Pipelines</button>
+          <button class="skills__tab-btn" data-category="core">Languages &amp; Core Systems</button>
         </div>
 
         <!-- Dynamic Skills Grid -->
-        <div class="skills__grid" id="skills-grid-container">
+        <div class="skills__grid reveal-on-scroll" id="skills-grid-container">
           <!-- Populated dynamically via JS -->
         </div>
       </div>
@@ -309,7 +394,7 @@
           <p class="sec-head__desc">Click "Inspect Architecture" on any project to examine the end-to-end data pipelines, algorithms, and cryptographic audit ledgers.</p>
         </div>
 
-        <div class="works__grid" id="works-grid-container">
+        <div class="works__grid reveal-on-scroll" id="works-grid-container">
           <!-- Populated dynamically via projectsData.js -->
         </div>
       </div>
@@ -326,7 +411,7 @@
           <p class="sec-head__desc">Impact delivered across enterprise fintech platforms, investment institutions, and engineering student communities.</p>
         </div>
 
-        <div class="timeline" id="experience-timeline-container">
+        <div class="timeline reveal-on-scroll" id="experience-timeline-container">
           <!-- Populated dynamically via resumeData.js -->
         </div>
       </div>
@@ -342,7 +427,7 @@
           <h2 class="sec-head__title">Recognitions &amp; Accolades.</h2>
         </div>
 
-        <div class="achieve-grid" id="achievements-grid-container">
+        <div class="achieve-grid reveal-on-scroll" id="achievements-grid-container">
           <!-- Populated dynamically via resumeData.js -->
         </div>
       </div>
@@ -359,7 +444,7 @@
           <p class="sec-head__desc">Tracking 27+ public repositories, live commits, language breakdowns, and ongoing software experiments directly from GitHub API.</p>
         </div>
 
-        <div id="github-tracker-root">
+        <div id="github-tracker-root" class="reveal-on-scroll">
           <!-- Handled by GitHubTracker.js -->
         </div>
       </div>
@@ -370,7 +455,7 @@
          ====================================================================== -->
     <section id="contact" class="section">
       <div class="container">
-        <div class="contact-wrap">
+        <div class="contact-wrap reveal-on-scroll">
           <!-- Left Column: Info & Direct Channels -->
           <div class="contact-info">
             <span class="sec-head__sub">
@@ -408,10 +493,10 @@
 
             <!-- Social Links -->
             <div class="contact-social-row">
-              <a href="https://linkedin.com/in/rishabh-kumar" target="_blank" rel="noopener noreferrer" class="social-pill" data-cursor-label="LinkedIn">LinkedIn ↗</a>
+              <a href="https://linkedin.com/in/rishabh-kumar-872950290" target="_blank" rel="noopener noreferrer" class="social-pill" data-cursor-label="LinkedIn">LinkedIn ↗</a>
               <a href="https://github.com/Rish1369" target="_blank" rel="noopener noreferrer" class="social-pill" data-cursor-label="GitHub">GitHub ↗</a>
               <a href="https://leetcode.com/rishabhrai5649" target="_blank" rel="noopener noreferrer" class="social-pill" data-cursor-label="LeetCode">LeetCode ↗</a>
-              <button id="download-resume-btn" class="social-pill" data-cursor-label="Resume">Get Resume ↓</button>
+              <a href="/Rishabh_Resume.pdf" download="Rishabh_Kumar_Resume.pdf" id="download-resume-btn" class="social-pill" data-cursor-label="Resume (PDF)">Download Resume (PDF) ↓</a>
             </div>
           </div>
 
@@ -447,12 +532,13 @@
   <footer class="site-footer">
     <div class="container footer-row">
       <div class="footer-copy">
-        © 2026 Rishabh Kumar. Built with Three.js, GSAP &amp; WebGL.
+        © 2026 Rishabh Kumar. Built with Three.js, WebGL &amp; GSAP.
       </div>
       <div class="footer-links">
         <a href="https://github.com/Rish1369" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://linkedin.com/in/rishabh-kumar" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://linkedin.com/in/rishabh-kumar-872950290" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://leetcode.com/rishabhrai5649" target="_blank" rel="noopener noreferrer">LeetCode</a>
+        <a href="/Rishabh_Resume.pdf" download="Rishabh_Kumar_Resume.pdf">Resume PDF</a>
         <a href="#hero">Back to Top ↑</a>
       </div>
     </div>
@@ -461,7 +547,7 @@
   <!-- ========================================================================
        PROJECT SPECIFICATION DRAWER / MODAL
        ======================================================================== -->
-  <div class="project-modal" aria-hidden="true">
+  <div class="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project Specification">
     <div class="project-modal__backdrop"></div>
     <div class="project-modal__drawer">
       <button class="project-modal__close" aria-label="Close specification">
@@ -474,7 +560,7 @@
   </div>
 
   <!-- Toast Container -->
-  <div class="toast-container" id="toast-container"></div>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- Main JavaScript Bundle -->
   <script type="module" src="/src/main.js"></script>

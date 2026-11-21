@@ -27,6 +27,18 @@ export class SceneManager {
     this.previousMousePosition = { x: 0, y: 0 };
     this.clock = new THREE.Clock();
     this.currentMode = 'neural';
+    this.isVisible = true;
+    this.animationFrameId = null;
+
+    // Telemetry tracking
+    this.fps = 60;
+    this.frameCount = 0;
+    this.lastFpsUpdate = performance.now();
+    this.telemetryEls = {
+      fps: document.getElementById('hero-telemetry-fps'),
+      mode: document.getElementById('hero-telemetry-mode'),
+      nodes: document.getElementById('hero-telemetry-nodes')
+    };
 
     this.initLights();
     this.initParticles();
@@ -34,6 +46,8 @@ export class SceneManager {
     this.initQuantumMatrix();
     this.initCyberTorus();
     this.bindEvents();
+    this.initVisibilityObserver();
+    this.updateHUD();
     this.animate();
   }
 
@@ -56,7 +70,7 @@ export class SceneManager {
 
   initParticles() {
     const particleCount = 350;
-    const geometry = new THREE.BufferGeometry();
+    this.particleGeo = new THREE.BufferGeometry();
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
 
@@ -76,10 +90,10 @@ export class SceneManager {
       colors[i * 3 + 2] = col.b;
     }
 
-    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    this.particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    this.particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
-    const material = new THREE.PointsMaterial({
+    this.particleMat = new THREE.PointsMaterial({
       size: 0.12,
       vertexColors: true,
       transparent: true,
@@ -87,7 +101,7 @@ export class SceneManager {
       blending: THREE.AdditiveBlending
     });
 
-    this.particles = new THREE.Points(geometry, material);
+    this.particles = new THREE.Points(this.particleGeo, this.particleMat);
     this.scene.add(this.particles);
   }
 
@@ -237,19 +251,57 @@ export class SceneManager {
     this.scene.add(this.cyberGroup);
   }
 
+  initVisibilityObserver() {
+    if ('IntersectionObserver' in window) {
+      this.observer = new IntersectionObserver((entries) => {
+        const entry = entries[0];
+        const wasVisible = this.isVisible;
+        this.isVisible = entry.isIntersecting;
+
+        if (this.isVisible && !wasVisible) {
+          this.clock.start();
+          this.animate();
+        }
+      }, { threshold: 0.05 });
+
+      this.observer.observe(this.container);
+    }
+  }
+
   setMode(mode) {
     this.currentMode = mode;
     this.neuralGroup.visible = (mode === 'neural');
     this.matrixGroup.visible = (mode === 'matrix');
     this.cyberGroup.visible = (mode === 'cyber');
+    this.updateHUD();
     this.triggerPulse();
+  }
+
+  updateHUD() {
+    const modeLabels = {
+      neural: 'NEURAL_LATTICE',
+      matrix: 'QUANTUM_MATRIX',
+      cyber: 'CYBER_TORUS'
+    };
+    const nodeCounts = {
+      neural: '14.2K NODES',
+      matrix: '4.8K NODES',
+      cyber: '8.6K NODES'
+    };
+
+    if (this.telemetryEls.mode) {
+      this.telemetryEls.mode.innerHTML = `<span class="pulse-indicator"></span> MODE: ${modeLabels[this.currentMode] || 'CORE'}`;
+    }
+    if (this.telemetryEls.nodes) {
+      this.telemetryEls.nodes.textContent = nodeCounts[this.currentMode] || 'ACTIVE';
+    }
   }
 
   triggerPulse() {
     if (this.cyanLight) {
       this.cyanLight.intensity = 110;
       setTimeout(() => {
-        this.cyanLight.intensity = 55;
+        if (this.cyanLight) this.cyanLight.intensity = 55;
       }, 280);
     }
   }
@@ -257,7 +309,7 @@ export class SceneManager {
   bindEvents() {
     const el = this.container;
 
-    el.addEventListener('mousemove', (e) => {
+    this.handleMouseMove = (e) => {
       const rect = el.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
@@ -279,38 +331,89 @@ export class SceneManager {
       }
 
       this.previousMousePosition = { x: e.clientX, y: e.clientY };
-    });
+    };
 
-    el.addEventListener('mousedown', (e) => {
+    this.handleMouseDown = (e) => {
       this.isDragging = true;
       this.previousMousePosition = { x: e.clientX, y: e.clientY };
       this.triggerPulse();
-    });
+    };
 
-    window.addEventListener('mouseup', () => {
+    this.handleMouseUp = () => {
       this.isDragging = false;
-    });
+    };
 
-    el.addEventListener('mouseleave', () => {
+    this.handleMouseLeave = () => {
       this.mouse.targetX = 0;
       this.mouse.targetY = 0;
       this.isDragging = false;
-    });
+    };
 
-    window.addEventListener('resize', () => {
+    this.handleResize = () => {
       const w = el.clientWidth || 360;
       const h = el.clientHeight || 360;
       this.camera.aspect = w / h;
       this.camera.updateProjectionMatrix();
       this.renderer.setSize(w, h);
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    });
+    };
+
+    el.addEventListener('mousemove', this.handleMouseMove, { passive: true });
+    el.addEventListener('mousedown', this.handleMouseDown);
+    window.addEventListener('mouseup', this.handleMouseUp);
+    el.addEventListener('mouseleave', this.handleMouseLeave);
+    window.addEventListener('resize', this.handleResize);
+
+    // Touch support for mobile devices
+    this.handleTouchStart = (e) => {
+      if (e.touches.length === 1) {
+        this.isDragging = true;
+        this.previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }
+    };
+    this.handleTouchMove = (e) => {
+      if (this.isDragging && e.touches.length === 1) {
+        const deltaX = e.touches[0].clientX - this.previousMousePosition.x;
+        const deltaY = e.touches[0].clientY - this.previousMousePosition.y;
+
+        const currentActive = this.neuralGroup.visible ? this.neuralGroup
+          : this.matrixGroup.visible ? this.matrixGroup
+          : this.cyberGroup;
+
+        if (currentActive) {
+          currentActive.rotation.y += deltaX * 0.01;
+          currentActive.rotation.x += deltaY * 0.01;
+        }
+        this.previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }
+    };
+    this.handleTouchEnd = () => {
+      this.isDragging = false;
+    };
+
+    el.addEventListener('touchstart', this.handleTouchStart, { passive: true });
+    el.addEventListener('touchmove', this.handleTouchMove, { passive: true });
+    window.addEventListener('touchend', this.handleTouchEnd);
   }
 
   animate() {
-    requestAnimationFrame(() => this.animate());
+    if (!this.isVisible) return; // Pause execution loop when scrolled off-screen
+
+    this.animationFrameId = requestAnimationFrame(() => this.animate());
 
     const time = this.clock.getElapsedTime();
+
+    // FPS calculation
+    this.frameCount++;
+    const now = performance.now();
+    if (now - this.lastFpsUpdate >= 800) {
+      this.fps = Math.round((this.frameCount * 1000) / (now - this.lastFpsUpdate));
+      this.frameCount = 0;
+      this.lastFpsUpdate = now;
+      if (this.telemetryEls.fps) {
+        this.telemetryEls.fps.textContent = `${this.fps} FPS • INTERACTIVE`;
+      }
+    }
 
     this.mouse.x += (this.mouse.targetX - this.mouse.x) * 0.08;
     this.mouse.y += (this.mouse.targetY - this.mouse.y) * 0.08;
@@ -341,5 +444,18 @@ export class SceneManager {
     }
 
     this.renderer.render(this.scene, this.camera);
+  }
+
+  destroy() {
+    if (this.animationFrameId) {
+      cancelAnimationFrame(this.animationFrameId);
+    }
+    if (this.observer) {
+      this.observer.disconnect();
+    }
+    if (this.renderer && this.renderer.domElement) {
+      this.renderer.dispose();
+      this.container.removeChild(this.renderer.domElement);
+    }
   }
 }

@@ -2,8 +2,6 @@ export class AudioEngine {
   constructor() {
     this.ctx = null;
     this.muted = true; // muted by default for accessibility, user can click unmute
-    this.droneOsc = null;
-    this.droneGain = null;
   }
 
   init() {
@@ -102,5 +100,12 @@ export class AudioEngine {
         osc.stop(now + idx * 0.08 + 0.15);
       });
     } catch (e) {}
+  }
+
+  destroy() {
+    if (this.ctx) {
+      this.ctx.close().catch(() => {});
+      this.ctx = null;
+    }
   }
 }

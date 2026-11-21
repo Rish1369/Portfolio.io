@@ -11,6 +11,7 @@ import { projectsData } from './data/projectsData.js';
 class PortfolioApp {
   constructor() {
     this.audio = new AudioEngine();
+    this.clockInterval = null;
     this.initPreloader();
   }
 
@@ -49,12 +50,9 @@ class PortfolioApp {
     this.bindCopyButtons();
     this.bindContactForm();
     this.bindResumeDownload();
+    this.bindMobileDrawer();
+    this.initScrollReveal();
     this.startPuneClock();
-
-    // Rebind cursor to newly created dynamic elements
-    setTimeout(() => {
-      if (this.cursor) this.cursor.bindHoverElements();
-    }, 200);
   }
 
   bindAudioToggle() {
@@ -105,9 +103,8 @@ class PortfolioApp {
         this.renderSkills(cat);
         this.audio.playBlip(720, 0.05);
 
-        if (this.cursor) {
-          setTimeout(() => this.cursor.bindHoverElements(), 100);
-        }
+        // Animate newly rendered skill bars
+        setTimeout(() => this.triggerSkillBarsAnimation(), 50);
       });
     });
   }
@@ -125,10 +122,22 @@ class PortfolioApp {
         </div>
         <p class="skill-bar-card__focus">${skill.focus}</p>
         <div class="skill-bar-card__track">
-          <div class="skill-bar-card__progress" style="width: ${skill.level}%;"></div>
+          <div class="skill-bar-card__progress" data-level="${skill.level}" style="width: 0%;"></div>
         </div>
       </div>
     `).join('');
+
+    setTimeout(() => this.triggerSkillBarsAnimation(), 50);
+  }
+
+  triggerSkillBarsAnimation() {
+    const progressBars = document.querySelectorAll('.skill-bar-card__progress');
+    progressBars.forEach((bar) => {
+      const level = bar.getAttribute('data-level');
+      if (level) {
+        bar.style.width = `${level}%`;
+      }
+    });
   }
 
   renderWorks() {
@@ -186,7 +195,7 @@ class PortfolioApp {
           <div class="timeline-card__head">
             <div>
               <h3 class="timeline-card__role">${exp.role}</h3>
-              <div class="timeline-card__company">${exp.company} • <span style="color: var(--text-muted); font-size: 0.85rem;">${exp.type}</span></div>
+              <div class="timeline-card__company">${exp.company} • <span class="badge" style="font-size: 0.68rem;">${exp.type}</span></div>
             </div>
             <span class="timeline-card__period">${exp.period} | ${exp.location}</span>
           </div>
@@ -206,7 +215,6 @@ class PortfolioApp {
   }
 
   highlightMetrics(text) {
-    // Bold numbers, percentages, and key metrics
     return text.replace(/(\b\d[\d,]*\+?\s*(?:lines|problems|MB\/month|providers)?|\b\d+%\b|\bGPA:\s*9\.1\/10\.0\b|\b2,500\+\b|\b25\+\b)/gi, '<strong>$1</strong>');
   }
 
@@ -267,7 +275,6 @@ class PortfolioApp {
 
       this.showToast(`Thank you ${name}! Launching email client...`);
 
-      // Open mailto link
       const mailtoUrl = `mailto:${resumeData.personal.email}?subject=Inquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(msg + '\n\nSender Email: ' + email)}`;
       window.location.href = mailtoUrl;
 
@@ -279,74 +286,85 @@ class PortfolioApp {
     const resumeBtn = document.getElementById('download-resume-btn');
     if (!resumeBtn) return;
 
-    resumeBtn.addEventListener('click', () => {
-      this.generateAndDownloadResume();
+    resumeBtn.addEventListener('click', (e) => {
+      this.audio.playSuccess();
+      confetti({
+        particleCount: 75,
+        spread: 80,
+        origin: { y: 0.8 }
+      });
+      this.showToast('Downloading Rishabh Kumar Resume (PDF)... 📄');
     });
   }
 
-  generateAndDownloadResume() {
-    // Generate text/markdown structured resume for immediate download
-    const markdownResume = `# Rishabh Kumar
-**Backend Systems & AI Engineer**
-- Email: rishabhrai5649@gmail.com | Phone: +91-7237007512
-- LinkedIn: https://linkedin.com/in/rishabh-kumar
-- GitHub: https://github.com/Rish1369
-- LeetCode: https://leetcode.com/rishabhrai5649
+  bindMobileDrawer() {
+    const toggleBtn = document.getElementById('mobile-nav-toggle');
+    const drawer = document.getElementById('mobile-drawer');
+    const closeBtn = document.getElementById('mobile-drawer-close');
+    const backdrop = document.getElementById('mobile-drawer-backdrop');
+    const links = document.querySelectorAll('.mobile-drawer__link');
 
-## EDUCATION
-**Army Institute of Technology, Pune** (2023 – 2027)
-Bachelor of Engineering in Information Technology | GPA: 9.1 / 10.0
+    if (!toggleBtn || !drawer) return;
 
-## EXPERIENCE
-**Backend Development Intern — Solytics Partners** (Aug 2026 – Present)
-- Built Python connectors pulling LLM logs from AWS Bedrock, Azure AI Foundry, and LangSmith into Nimbus Uno.
-- Created OpenTelemetry normalizer converting provider logs to unified format; added 2,500+ lines of tests.
-- Implemented role-based access control (RBAC) across FastAPI & Django masking prompts/responses in ClickHouse.
-- Built connector sync pipeline with Celery workers, credential health pre-checks, and duplicate-free backfill.
-- Connected connector job results to Trigger Manager using Django signals.
-- Built high-throughput run-history APIs with date/status filters and server-side pagination.
+    const openDrawer = () => {
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      this.audio.playBlip(540, 0.05);
+    };
 
-**Software Engineering Intern — AllianceBernstein** (Jun 2026 – Aug 2026)
-- Built configurable data validation engine for enterprise job scheduling metadata (Control-M) with declarative rules.
-- Implemented 25+ automated validation rules, preempting Quantitative Resource misallocations.
-- Optimized legacy SQL stored procedures, reducing batch job logging by ~400 MB/month (20% reduction).
-- Developed audit procedures in Microsoft SQL Server for Role-Based Access Control (RBAC).
+    const closeDrawer = () => {
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    };
 
-## FEATURED PROJECTS
-**CodeSense — Codebase Q&A Agent** (Python, FastAPI, LangChain, FAISS, HuggingFace, Streamlit)
-- Ingestion pipeline with FastAPI and GitPython chunking repos along syntax AST boundaries.
-- On-disk semantic search index using FAISS and HuggingFace (all-MiniLM-L6-v2) with zero API costs.
-- LangChain ReAct agent with custom tools returning exact file and line citations.
+    toggleBtn.addEventListener('click', openDrawer);
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    if (backdrop) backdrop.addEventListener('click', closeDrawer);
 
-**RevRecover AI — Payment Recovery Platform** (Python, FastAPI, Celery, Redis, PostgreSQL, React)
-- AI failure diagnosis using Groq / Llama 3 to classify root causes (downtime, mandate lapse, deficit).
-- Event-driven service with FastAPI and Razorpay webhooks using HMAC-SHA256 and idempotency keys.
-- Append-only SHA-256 hash-chained audit trail for financial compliance.
+    links.forEach((link) => {
+      link.addEventListener('click', () => {
+        closeDrawer();
+      });
+    });
 
-## ACHIEVEMENTS & LEADERSHIP
-- 500+ Data Structures & Algorithms problems solved across LeetCode & Codeforces.
-- Rank 1 — GDSC Enliven Hackathon (Shield AI / SHEield).
-- Rank 3 — PICT Web Weaver (QR/NFC Emergency Protocol).
-- Web Development Lead — GDSC, AIT Pune.
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+        closeDrawer();
+      }
+    });
+  }
 
-## TECHNICAL SKILLS
-- Languages: Python, SQL (PostgreSQL, T-SQL), C++, TypeScript, JavaScript, Git, Linux
-- AI & ML: FAISS, HuggingFace embeddings, RAG, LangChain, LLM evaluation (SummaC), Groq/Llama
-- Backend & Data: FastAPI, Django, Celery, Redis, ClickHouse, Elasticsearch, Docker, Kubernetes
-`;
+  initScrollReveal() {
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => el.classList.add('is-revealed'));
+      return;
+    }
 
-    const blob = new Blob([markdownResume], { type: 'text/markdown;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Rishabh_Kumar_Resume.md';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
 
-    this.showToast('Downloaded Rishabh Kumar Resume! 📄');
-    this.audio.playSuccess();
+          // If expertise section entered, animate skill bars
+          if (entry.target.id === 'skills-grid-container' || entry.target.closest('#expertise')) {
+            this.triggerSkillBarsAnimation();
+          }
+
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+      observer.observe(el);
+    });
   }
 
   startPuneClock() {
@@ -355,7 +373,6 @@ Bachelor of Engineering in Information Technology | GPA: 9.1 / 10.0
 
     const updateClock = () => {
       const now = new Date();
-      // Format in IST
       const options = {
         timeZone: 'Asia/Kolkata',
         hour: '2-digit',
@@ -368,12 +385,18 @@ Bachelor of Engineering in Information Technology | GPA: 9.1 / 10.0
     };
 
     updateClock();
-    setInterval(updateClock, 1000);
+    this.clockInterval = setInterval(updateClock, 1000);
   }
 
   showToast(message) {
     const container = document.getElementById('toast-container');
     if (!container) return;
+
+    // Limit active toasts to 3
+    const activeToasts = container.querySelectorAll('.toast');
+    if (activeToasts.length >= 3) {
+      activeToasts[0].remove();
+    }
 
     const toast = document.createElement('div');
     toast.className = 'toast';
@@ -389,6 +412,27 @@ Bachelor of Engineering in Information Technology | GPA: 9.1 / 10.0
       toast.classList.remove('show');
       setTimeout(() => toast.remove(), 350);
     }, 3200);
+  }
+
+  destroy() {
+    if (this.clockInterval) {
+      clearInterval(this.clockInterval);
+    }
+    if (this.sceneManager) {
+      this.sceneManager.destroy();
+    }
+    if (this.cursor) {
+      this.cursor.destroy();
+    }
+    if (this.projectModal) {
+      this.projectModal.destroy();
+    }
+    if (this.githubTracker) {
+      this.githubTracker.destroy();
+    }
+    if (this.audio) {
+      this.audio.destroy();
+    }
   }
 }
 

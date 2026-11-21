@@ -6,31 +6,61 @@ export class ProjectModal {
     this.backdropEl = document.querySelector('.project-modal__backdrop');
     this.contentEl = document.querySelector('.project-modal__content');
     this.closeBtn = document.querySelector('.project-modal__close');
+    this.previousFocusElement = null;
 
     this.bindEvents();
   }
 
   bindEvents() {
+    this.handleKeyDown = (e) => {
+      if (!this.isOpen()) return;
+
+      if (e.key === 'Escape') {
+        this.close();
+        return;
+      }
+
+      // Focus trap inside modal
+      if (e.key === 'Tab') {
+        const focusableElements = this.modalEl.querySelectorAll(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusableElements.length === 0) return;
+
+        const firstEl = focusableElements[0];
+        const lastEl = focusableElements[focusableElements.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === firstEl) {
+            e.preventDefault();
+            lastEl.focus();
+          }
+        } else {
+          if (document.activeElement === lastEl) {
+            e.preventDefault();
+            firstEl.focus();
+          }
+        }
+      }
+    };
+
     if (this.backdropEl) {
       this.backdropEl.addEventListener('click', () => this.close());
     }
     if (this.closeBtn) {
       this.closeBtn.addEventListener('click', () => this.close());
     }
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && this.isOpen()) {
-        this.close();
-      }
-    });
+    window.addEventListener('keydown', this.handleKeyDown);
 
     // Delegate clicks for project inspection
-    document.addEventListener('click', (e) => {
+    this.handleClick = (e) => {
       const trigger = e.target.closest('[data-project-id]');
       if (trigger) {
         const projectId = trigger.getAttribute('data-project-id');
         this.open(projectId);
       }
-    });
+    };
+    document.addEventListener('click', this.handleClick);
   }
 
   isOpen() {
@@ -41,8 +71,10 @@ export class ProjectModal {
     const project = projectsData.find((p) => p.id === projectId);
     if (!project || !this.modalEl || !this.contentEl) return;
 
+    this.previousFocusElement = document.activeElement;
+
     this.contentEl.innerHTML = `
-      <div class="modal-body">
+      <div class="modal-body" role="document">
         <div class="modal-header">
           <div class="modal-badge-row">
             <span class="badge badge--cyan">${project.category}</span>
@@ -120,12 +152,29 @@ export class ProjectModal {
     }
 
     this.modalEl.classList.add('is-open');
+    this.modalEl.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+
+    // Focus close button for accessibility
+    setTimeout(() => {
+      if (this.closeBtn) this.closeBtn.focus();
+    }, 50);
   }
 
   close() {
     if (!this.modalEl) return;
     this.modalEl.classList.remove('is-open');
+    this.modalEl.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+
+    // Restore previous focus
+    if (this.previousFocusElement && typeof this.previousFocusElement.focus === 'function') {
+      this.previousFocusElement.focus();
+    }
+  }
+
+  destroy() {
+    window.removeEventListener('keydown', this.handleKeyDown);
+    document.removeEventListener('click', this.handleClick);
   }
 }
