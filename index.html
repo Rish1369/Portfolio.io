@@ -115,9 +115,9 @@
 
     <nav class="nav__menu" aria-label="Main Navigation">
       <a href="#about" class="nav__link" data-cursor-label="About">About</a>
-      <a href="#expertise" class="nav__link" data-cursor-label="Skills">Expertise</a>
-      <a href="#projects" class="nav__link" data-cursor-label="Works">Selected Works</a>
       <a href="#experience" class="nav__link" data-cursor-label="Career">Experience</a>
+      <a href="#projects" class="nav__link" data-cursor-label="Works">Selected Works</a>
+      <a href="#expertise" class="nav__link" data-cursor-label="Skills">Expertise</a>
       <a href="#github" class="nav__link" data-cursor-label="GitHub">Live Tracker</a>
       <a href="#contact" class="nav__link" data-cursor-label="Contact">Contact</a>
     </nav>
@@ -159,9 +159,9 @@
       </div>
       <nav class="mobile-drawer__nav">
         <a href="#about" class="mobile-drawer__link">About <span>↗</span></a>
-        <a href="#expertise" class="mobile-drawer__link">Expertise <span>↗</span></a>
-        <a href="#projects" class="mobile-drawer__link">Selected Works <span>↗</span></a>
         <a href="#experience" class="mobile-drawer__link">Experience <span>↗</span></a>
+        <a href="#projects" class="mobile-drawer__link">Selected Works <span>↗</span></a>
+        <a href="#expertise" class="mobile-drawer__link">Expertise <span>↗</span></a>
         <a href="#github" class="mobile-drawer__link">Live Tracker <span>↗</span></a>
         <a href="#contact" class="mobile-drawer__link">Contact <span>↗</span></a>
       </nav>
@@ -358,27 +358,18 @@
     </section>
 
     <!-- ======================================================================
-         EXPERTISE & SKILL MATRIX SECTION
+         EXPERIENCE TIMELINE SECTION (3RD SECTION)
          ====================================================================== -->
-    <section id="expertise" class="section">
+    <section id="experience" class="section">
       <div class="container">
         <div class="sec-head">
-          <span class="sec-head__sub">Technical Architecture &amp; Stack</span>
-          <h2 class="sec-head__title">Core Capabilities &amp; Technologies.</h2>
-          <p class="sec-head__desc">Specialized in scalable backends, vector search algorithms, telemetry pipelines, and resilient cloud infrastructure.</p>
+          <span class="sec-head__sub">Professional Milestones</span>
+          <h2 class="sec-head__title">Engineering Experience.</h2>
+          <p class="sec-head__desc">Impact delivered across enterprise fintech platforms, investment institutions, and engineering student communities.</p>
         </div>
 
-        <!-- Category Tabs -->
-        <div class="skills__tabs">
-          <button class="skills__tab-btn active" data-category="ai_ml">AI &amp; LLM Systems</button>
-          <button class="skills__tab-btn" data-category="backend">Backend &amp; Distributed</button>
-          <button class="skills__tab-btn" data-category="data">Databases &amp; Pipelines</button>
-          <button class="skills__tab-btn" data-category="core">Languages &amp; Core Systems</button>
-        </div>
-
-        <!-- Dynamic Skills Grid -->
-        <div class="skills__grid reveal-on-scroll" id="skills-grid-container">
-          <!-- Populated dynamically via JS -->
+        <div class="timeline reveal-on-scroll" id="experience-timeline-container">
+          <!-- Populated dynamically via resumeData.js -->
         </div>
       </div>
     </section>
@@ -401,18 +392,27 @@
     </section>
 
     <!-- ======================================================================
-         EXPERIENCE TIMELINE SECTION
+         EXPERTISE & SKILL MATRIX SECTION
          ====================================================================== -->
-    <section id="experience" class="section">
+    <section id="expertise" class="section">
       <div class="container">
         <div class="sec-head">
-          <span class="sec-head__sub">Professional Milestones</span>
-          <h2 class="sec-head__title">Engineering Experience.</h2>
-          <p class="sec-head__desc">Impact delivered across enterprise fintech platforms, investment institutions, and engineering student communities.</p>
+          <span class="sec-head__sub">Technical Architecture &amp; Stack</span>
+          <h2 class="sec-head__title">Core Capabilities &amp; Technologies.</h2>
+          <p class="sec-head__desc">Specialized in scalable backends, vector search algorithms, telemetry pipelines, and resilient cloud infrastructure.</p>
         </div>
 
-        <div class="timeline reveal-on-scroll" id="experience-timeline-container">
-          <!-- Populated dynamically via resumeData.js -->
+        <!-- Category Tabs -->
+        <div class="skills__tabs">
+          <button class="skills__tab-btn active" data-category="ai_ml">AI &amp; LLM Systems</button>
+          <button class="skills__tab-btn" data-category="backend">Backend &amp; Distributed</button>
+          <button class="skills__tab-btn" data-category="data">Databases &amp; Pipelines</button>
+          <button class="skills__tab-btn" data-category="core">Languages &amp; Core Systems</button>
+        </div>
+
+        <!-- Dynamic Skills Grid -->
+        <div class="skills__grid reveal-on-scroll" id="skills-grid-container">
+          <!-- Populated dynamically via JS -->
         </div>
       </div>
     </section>
