@@ -10,12 +10,11 @@ export class Preloader {
     this.progress = 0;
 
     this.bootMessages = [
-      "INITIALIZING RISHABH KUMAR CORE v2.6.4",
-      "ALLOCATING DISTRIBUTED BACKEND BUFFERS",
-      "COMPILING THREE.JS 3D NEURAL SHADERS",
-      "CONNECTING TO GITHUB API [rish1369]",
-      "CALIBRATING HIGH-THROUGHPUT ENGINE",
-      "SYSTEM STATUS: ONLINE & NOMINAL"
+      "Loading portfolio architecture...",
+      "Initializing 3D graphics...",
+      "Syncing GitHub repositories...",
+      "Calibrating system telemetry...",
+      "Interface ready."
     ];
 
     this.init();

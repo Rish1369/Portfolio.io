@@ -1,38 +1,48 @@
 /* ==========================================================================
-   RISHABH KUMAR — 3D DEVELOPER PORTFOLIO STYLES
-   Design Reference: Akib Zawayed (Dark Futuristic / High-Tech Engineering)
+   RISHABH KUMAR — CLEAN, NATURAL & LIGHT PORTFOLIO STYLES
+   Design Philosophy: Warm Editorial Clarity, Modern Scandinavian/Studio Balance
    ========================================================================== */
 
 :root {
-  --bg-primary: #07080a;
-  --bg-secondary: #0c0e14;
-  --bg-card: rgba(14, 18, 26, 0.75);
-  --bg-card-hover: rgba(20, 26, 38, 0.9);
-  --bg-glass: rgba(10, 13, 18, 0.85);
+  /* Warm Natural Light Canvas */
+  --bg-primary: #faf9f6;             /* Warm off-white / soft stone linen */
+  --bg-secondary: #f4f2ec;           /* Subtle natural section contrast */
+  --bg-card: #ffffff;                /* Crisp clean white cards */
+  --bg-card-hover: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.88);
   
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(0, 242, 254, 0.4);
-  --border-active: rgba(0, 242, 254, 0.8);
+  /* Natural Borders & Subtle Dividers */
+  --border-subtle: #e5e2da;          /* Warm neutral border */
+  --border-hover: #cbd5e1;           /* Slate hover accent */
+  --border-active: #0284c7;          /* Focused / selected state */
 
-  --accent-cyan: #00f2fe;
-  --accent-blue: #38bdf8;
-  --accent-purple: #9d4edd;
-  --accent-emerald: #10b981;
-  --accent-amber: #f59e0b;
+  /* Tailored Accents (Restrained, low-noise palette) */
+  --accent-cyan: #0284c7;            /* Deep tailored sky / cobalt */
+  --accent-blue: #2563eb;            /* Executive blue */
+  --accent-purple: #475569;          /* Deep warm slate */
+  --accent-emerald: #059669;         /* Natural sage green (status indicator) */
+  --accent-amber: #d97706;           /* Warm terracotta / amber */
 
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #8da0b8; /* Enhanced for WCAG AA 4.6:1 contrast against #07080a */
+  /* Typography (High contrast, easy on the eyes) */
+  --text-primary: #12151a;           /* Deep carbon / charcoal ink */
+  --text-secondary: #4b5563;         /* Natural gray for body readability */
+  --text-muted: #6b7280;             /* Subdued metadata & labels */
 
+  /* Typography Families */
   --font-display: 'Space Grotesk', sans-serif;
-  --font-brand: 'Syne', sans-serif;
+  --font-brand: 'Space Grotesk', sans-serif;
   --font-heading: 'Space Grotesk', sans-serif;
   --font-body: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --container-max: 1180px;
-  --nav-height: 50px;
-  --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Shadows & Elevation */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.07), 0 1px 4px rgba(0, 0, 0, 0.02);
+
+  --container-max: 1140px;
+  --nav-height: 56px;
+  --transition-smooth: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *, *::before, *::after {
@@ -55,20 +65,18 @@ html {
 body {
   overflow-x: hidden;
   background-color: var(--bg-primary);
+  /* Organic soft warm gradient canvas with subtle natural texture */
   background-image: 
-    radial-gradient(circle at 18% 12%, rgba(0, 242, 254, 0.045) 0%, transparent 40%),
-    radial-gradient(circle at 82% 45%, rgba(157, 78, 221, 0.038) 0%, transparent 45%),
-    radial-gradient(circle at 50% 88%, rgba(56, 189, 248, 0.035) 0%, transparent 40%),
-    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    radial-gradient(circle at 15% 10%, rgba(2, 132, 199, 0.035) 0%, transparent 45%),
+    radial-gradient(circle at 85% 35%, rgba(217, 119, 6, 0.025) 0%, transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(5, 150, 105, 0.025) 0%, transparent 45%);
   position: relative;
   min-height: 100vh;
 }
 
 /* Accessibility Focus Ring */
 :focus-visible {
-  outline: 2px solid var(--border-active);
+  outline: 2px solid var(--accent-cyan);
   outline-offset: 3px;
 }
 
@@ -77,16 +85,16 @@ body {
   position: fixed;
   top: -100px;
   left: 1.5rem;
-  background: var(--accent-cyan);
-  color: #07080a;
+  background: var(--text-primary);
+  color: #ffffff;
   padding: 0.6rem 1.2rem;
   font-family: var(--font-mono);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.85rem;
-  border-radius: 4px;
+  border-radius: 6px;
   z-index: 10000;
   text-decoration: none;
-  box-shadow: 0 4px 16px rgba(0, 242, 254, 0.4);
+  box-shadow: var(--shadow-md);
   transition: top 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -96,7 +104,7 @@ body {
 
 /* Selection */
 ::selection {
-  background: rgba(0, 242, 254, 0.25);
+  background: rgba(2, 132, 199, 0.15);
   color: var(--text-primary);
 }
 
@@ -134,23 +142,23 @@ button {
 }
 
 /* ==========================================================================
-   CUSTOM MAGNETIC CURSOR
+   MINIMALIST CUSTOM CURSOR (Discreet & Non-Intrusive)
    ========================================================================== */
 .cursor {
   position: fixed;
   top: 0;
   left: 0;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  border: 1.5px solid var(--accent-cyan);
+  border: 1.5px solid rgba(18, 21, 26, 0.35);
   pointer-events: none;
   z-index: 9999;
   transform: translate3d(-100px, -100px, 0);
-  transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              height 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              background 0.2s ease,
-              border-color 0.2s ease;
+  transition: width 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.18s ease,
+              border-color 0.18s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -160,16 +168,16 @@ button {
   content: '';
   width: 4px;
   height: 4px;
-  background: var(--accent-cyan);
+  background: var(--text-primary);
   border-radius: 50%;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .cursor--active {
-  width: 48px;
-  height: 48px;
-  border-color: rgba(0, 242, 254, 0.5);
-  background: rgba(0, 242, 254, 0.08);
+  width: 40px;
+  height: 40px;
+  border-color: rgba(2, 132, 199, 0.4);
+  background: rgba(2, 132, 199, 0.05);
 }
 
 .cursor--active::after {
@@ -180,9 +188,9 @@ button {
 .cursor--has-label {
   width: auto;
   height: auto;
-  padding: 0.3rem 0.65rem;
+  padding: 0.25rem 0.6rem;
   border-radius: 4px;
-  background: rgba(0, 242, 254, 0.95);
+  background: var(--text-primary);
   border-color: transparent;
 }
 
@@ -194,10 +202,10 @@ button {
   display: none;
   font-family: var(--font-mono);
   font-size: 0.65rem;
-  font-weight: 700;
-  color: #07080a;
+  font-weight: 600;
+  color: #ffffff;
   white-space: nowrap;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -212,12 +220,12 @@ button {
 }
 
 /* ==========================================================================
-   WALK-IN PRELOADER (High-Tech Boot Sequence)
+   CLEAN MINIMALIST PRELOADER
    ========================================================================== */
 .preloader {
   position: fixed;
   inset: 0;
-  background: #050608;
+  background: #faf9f6;
   z-index: 10000;
   display: flex;
   flex-direction: column;
@@ -228,23 +236,12 @@ button {
   overflow: hidden;
 }
 
-.preloader::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: 
-    linear-gradient(rgba(0, 242, 254, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 242, 254, 0.03) 1px, transparent 1px);
-  background-size: 32px 32px;
-  pointer-events: none;
-}
-
 .preloader__top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
   color: var(--text-muted);
 }
 
@@ -252,22 +249,24 @@ button {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--accent-cyan);
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .pulse-indicator {
   width: 7px;
   height: 7px;
-  background: var(--accent-cyan);
+  background: var(--accent-emerald);
   border-radius: 50%;
-  box-shadow: 0 0 10px var(--accent-cyan);
-  animation: pulse 1.8s infinite;
+  display: inline-block;
+  box-shadow: 0 0 6px rgba(5, 150, 105, 0.3);
+  animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
-  0% { transform: scale(0.9); opacity: 0.7; }
-  50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 16px var(--accent-cyan); }
-  100% { transform: scale(0.9); opacity: 0.7; }
+  0% { transform: scale(0.9); opacity: 0.8; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.8; }
 }
 
 .preloader__skip {
@@ -276,15 +275,14 @@ button {
   color: var(--text-muted);
   border: 1px solid var(--border-subtle);
   padding: 0.35rem 0.8rem;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.02);
+  border-radius: 6px;
+  background: #ffffff;
   transition: var(--transition-smooth);
 }
 
 .preloader__skip:hover {
-  color: var(--accent-cyan);
-  border-color: var(--accent-cyan);
-  background: rgba(0, 242, 254, 0.05);
+  color: var(--text-primary);
+  border-color: var(--border-hover);
 }
 
 .preloader__center {
@@ -292,26 +290,24 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
   text-align: center;
 }
 
 .preloader__counter {
   font-family: var(--font-brand);
-  font-size: clamp(3.5rem, 10vw, 7.5rem);
+  font-size: clamp(3rem, 9vw, 6.5rem);
   font-weight: 800;
   line-height: 1;
-  background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.35) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
 }
 
 .preloader__bar {
-  width: 280px;
+  width: 260px;
   max-width: 80vw;
   height: 3px;
-  background: rgba(255, 255, 255, 0.1);
+  background: #e5e2da;
   border-radius: 999px;
   overflow: hidden;
   position: relative;
@@ -320,15 +316,14 @@ button {
 .preloader__bar-fill {
   width: 0%;
   height: 100%;
-  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
-  box-shadow: 0 0 12px var(--accent-cyan);
+  background: var(--accent-cyan);
   transition: width 0.1s linear;
 }
 
 .preloader__status {
   font-size: 0.8rem;
-  color: var(--accent-cyan);
-  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
   min-height: 1.2em;
 }
 
@@ -338,7 +333,6 @@ button {
   align-items: center;
   font-size: 0.75rem;
   color: var(--text-muted);
-  letter-spacing: 0.05em;
 }
 
 @media (max-width: 640px) {
@@ -353,7 +347,7 @@ button {
 }
 
 /* ==========================================================================
-   FLOATING GLASS NAVBAR
+   FLOATING GLASS NAVBAR (CLEAN EDITORIAL)
    ========================================================================== */
 .site-nav {
   position: fixed;
@@ -361,11 +355,11 @@ button {
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 3rem);
-  max-width: 1080px;
+  max-width: 1040px;
   height: var(--nav-height);
-  background: rgba(10, 13, 20, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-subtle);
   border-radius: 999px;
   z-index: 1000;
@@ -373,51 +367,83 @@ button {
   align-items: center;
   justify-content: space-between;
   padding: 0 1.25rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 1px 1px rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
   transition: var(--transition-smooth);
 }
 
 .site-nav:hover {
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: var(--border-hover);
 }
 
-.nav__logo {
+/* Human Profile Mark (Replacing the old AI logo) */
+.nav__profile {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.7rem;
+  text-decoration: none;
+}
+
+.nav__avatar-wrap {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: visible;
+}
+
+.nav__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--border-subtle);
+  display: block;
+}
+
+.nav__status-dot {
+  position: absolute;
+  bottom: 0px;
+  right: -1px;
+  width: 9px;
+  height: 9px;
+  background: #10b981;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 4px rgba(16, 185, 129, 0.4);
+}
+
+.nav__profile-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.nav__profile-name {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: -0.01em;
+  font-size: 0.88rem;
   color: var(--text-primary);
+  letter-spacing: -0.01em;
 }
 
-.nav__logo-mark {
-  width: 24px;
-  height: 24px;
-  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-brand);
-  font-weight: 900;
-  font-size: 0.72rem;
-  color: #07080a;
+.nav__profile-role {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
 }
 
 .nav__menu {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.4rem;
 }
 
 .nav__link {
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 500;
   color: var(--text-secondary);
-  transition: color 0.2s ease;
+  transition: color 0.18s ease;
   position: relative;
   padding: 0.2rem 0;
 }
@@ -434,7 +460,7 @@ button {
   width: 0%;
   height: 1.5px;
   background: var(--accent-cyan);
-  transition: width 0.2s ease;
+  transition: width 0.18s ease;
 }
 
 .nav__link:hover::after, .nav__link.active::after {
@@ -448,10 +474,10 @@ button {
 }
 
 .nav__sound-toggle {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.04);
+  background: #f4f2ec;
   border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
@@ -461,8 +487,9 @@ button {
 }
 
 .nav__sound-toggle:hover {
-  color: var(--accent-cyan);
-  border-color: var(--accent-cyan);
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+  background: #ffffff;
 }
 
 .nav__cta-btn {
@@ -470,18 +497,20 @@ button {
   align-items: center;
   gap: 0.35rem;
   background: var(--text-primary);
-  color: #07080a;
+  color: #ffffff;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.4rem 0.9rem;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
   border-radius: 999px;
+  box-shadow: var(--shadow-sm);
   transition: var(--transition-smooth);
 }
 
 .nav__cta-btn:hover {
-  background: var(--accent-cyan);
-  box-shadow: 0 0 14px rgba(0, 242, 254, 0.35);
+  background: #1f2937;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
 }
 
 @media (max-width: 860px) {

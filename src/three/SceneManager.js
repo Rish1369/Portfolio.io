@@ -52,31 +52,31 @@ export class SceneManager {
   }
 
   initLights() {
-    this.ambientLight = new THREE.AmbientLight(0x0c1322, 3);
+    this.ambientLight = new THREE.AmbientLight(0xffffff, 2.2);
     this.scene.add(this.ambientLight);
 
-    this.cyanLight = new THREE.PointLight(0x00f2fe, 55, 35);
-    this.cyanLight.position.set(5, 5, 7);
+    this.mainLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    this.mainLight.position.set(6, 8, 8);
+    this.scene.add(this.mainLight);
+
+    this.cyanLight = new THREE.DirectionalLight(0x0284c7, 1.8);
+    this.cyanLight.position.set(-6, 4, 6);
     this.scene.add(this.cyanLight);
 
-    this.purpleLight = new THREE.PointLight(0x9d4edd, 45, 35);
-    this.purpleLight.position.set(-5, -5, 5);
-    this.scene.add(this.purpleLight);
-
-    this.emeraldLight = new THREE.PointLight(0x10b981, 25, 25);
-    this.emeraldLight.position.set(0, 7, -3);
-    this.scene.add(this.emeraldLight);
+    this.warmLight = new THREE.PointLight(0xf59e0b, 10, 25);
+    this.warmLight.position.set(0, -6, -4);
+    this.scene.add(this.warmLight);
   }
 
   initParticles() {
-    const particleCount = 350;
+    const particleCount = 280;
     this.particleGeo = new THREE.BufferGeometry();
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
 
-    const c1 = new THREE.Color(0x00f2fe);
-    const c2 = new THREE.Color(0x7928ca);
-    const c3 = new THREE.Color(0x38bdf8);
+    const c1 = new THREE.Color(0x0284c7);
+    const c2 = new THREE.Color(0x94a3b8);
+    const c3 = new THREE.Color(0x64748b);
 
     for (let i = 0; i < particleCount; i++) {
       positions[i * 3] = (Math.random() - 0.5) * 18;
@@ -94,11 +94,11 @@ export class SceneManager {
     this.particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
     this.particleMat = new THREE.PointsMaterial({
-      size: 0.12,
+      size: 0.08,
       vertexColors: true,
       transparent: true,
-      opacity: 0.65,
-      blending: THREE.AdditiveBlending
+      opacity: 0.35,
+      blending: THREE.NormalBlending
     });
 
     this.particles = new THREE.Points(this.particleGeo, this.particleMat);
@@ -108,35 +108,50 @@ export class SceneManager {
   initNeuralCore() {
     this.neuralGroup = new THREE.Group();
 
-    // 1. Inner nucleus
+    // 1. Inner solid faceted core
+    const solidGeo = new THREE.IcosahedronGeometry(1.2, 1);
+    const solidMat = new THREE.MeshStandardMaterial({
+      color: 0x0f172a,
+      roughness: 0.25,
+      metalness: 0.9,
+      flatShading: true
+    });
+    this.solidCore = new THREE.Mesh(solidGeo, solidMat);
+    this.neuralGroup.add(this.solidCore);
+
+    // 2. Wireframe architectural cage
     const nucleusGeo = new THREE.IcosahedronGeometry(1.65, 2);
     const nucleusMat = new THREE.MeshStandardMaterial({
-      color: 0x07111e,
-      emissive: 0x00f2fe,
-      emissiveIntensity: 0.7,
+      color: 0x1e293b,
+      emissive: 0x0284c7,
+      emissiveIntensity: 0.25,
       wireframe: true,
-      roughness: 0.2,
-      metalness: 0.8
+      roughness: 0.3,
+      metalness: 0.85
     });
     this.nucleus = new THREE.Mesh(nucleusGeo, nucleusMat);
     this.neuralGroup.add(this.nucleus);
 
-    // 2. Outer geodesic shell
+    // 3. Outer geodesic shell
     const outerGeo = new THREE.IcosahedronGeometry(2.45, 1);
     const outerMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
+      color: 0x0284c7,
       wireframe: true,
       transparent: true,
-      opacity: 0.38
+      opacity: 0.4
     });
     this.outerShell = new THREE.Mesh(outerGeo, outerMat);
     this.neuralGroup.add(this.outerShell);
 
-    // 3. Nodes
+    // 4. Nodes
     const pos = outerGeo.attributes.position;
     const nodeGroup = new THREE.Group();
-    const nodeGeo = new THREE.SphereGeometry(0.075, 8, 8);
-    const nodeMat = new THREE.MeshBasicMaterial({ color: 0x00f2fe });
+    const nodeGeo = new THREE.SphereGeometry(0.07, 8, 8);
+    const nodeMat = new THREE.MeshStandardMaterial({
+      color: 0x0284c7,
+      metalness: 0.8,
+      roughness: 0.2
+    });
 
     for (let i = 0; i < pos.count; i++) {
       const node = new THREE.Mesh(nodeGeo, nodeMat);
@@ -145,22 +160,26 @@ export class SceneManager {
     }
     this.neuralGroup.add(nodeGroup);
 
-    // 4. Orbiting Rings
-    const ringGeo1 = new THREE.TorusGeometry(3.3, 0.022, 16, 80);
-    const ringMat1 = new THREE.MeshBasicMaterial({
-      color: 0x00f2fe,
+    // 5. Orbiting Rings
+    const ringGeo1 = new THREE.TorusGeometry(3.3, 0.02, 16, 80);
+    const ringMat1 = new THREE.MeshStandardMaterial({
+      color: 0x64748b,
+      metalness: 0.7,
+      roughness: 0.3,
       transparent: true,
-      opacity: 0.5
+      opacity: 0.6
     });
     this.ring1 = new THREE.Mesh(ringGeo1, ringMat1);
     this.ring1.rotation.x = Math.PI / 3;
     this.neuralGroup.add(this.ring1);
 
-    const ringGeo2 = new THREE.TorusGeometry(3.8, 0.018, 16, 80);
-    const ringMat2 = new THREE.MeshBasicMaterial({
-      color: 0x9d4edd,
+    const ringGeo2 = new THREE.TorusGeometry(3.8, 0.016, 16, 80);
+    const ringMat2 = new THREE.MeshStandardMaterial({
+      color: 0x0284c7,
+      metalness: 0.8,
+      roughness: 0.2,
       transparent: true,
-      opacity: 0.4
+      opacity: 0.5
     });
     this.ring2 = new THREE.Mesh(ringGeo2, ringMat2);
     this.ring2.rotation.y = Math.PI / 4;
@@ -175,11 +194,13 @@ export class SceneManager {
 
     const count = 44;
     const nodes = [];
-    const sphereGeo = new THREE.SphereGeometry(0.11, 8, 8);
+    const sphereGeo = new THREE.SphereGeometry(0.1, 8, 8);
     const sphereMat = new THREE.MeshStandardMaterial({
-      color: 0x00f2fe,
-      emissive: 0x00f2fe,
-      emissiveIntensity: 0.8
+      color: 0x1e293b,
+      emissive: 0x0284c7,
+      emissiveIntensity: 0.3,
+      roughness: 0.25,
+      metalness: 0.85
     });
 
     for (let i = 0; i < count; i++) {
@@ -194,9 +215,9 @@ export class SceneManager {
     }
 
     const lineMat = new THREE.LineBasicMaterial({
-      color: 0x38bdf8,
+      color: 0x64748b,
       transparent: true,
-      opacity: 0.28
+      opacity: 0.35
     });
 
     const linePoints = [];
@@ -220,12 +241,12 @@ export class SceneManager {
 
     const torusGeo = new THREE.TorusKnotGeometry(1.9, 0.48, 96, 24, 2, 3);
     const torusMat = new THREE.MeshStandardMaterial({
-      color: 0x0a1020,
-      roughness: 0.2,
-      metalness: 0.9,
+      color: 0x1e293b,
+      roughness: 0.35,
+      metalness: 0.85,
       wireframe: true,
-      emissive: 0x7928ca,
-      emissiveIntensity: 0.55
+      emissive: 0x0284c7,
+      emissiveIntensity: 0.25
     });
     this.torus = new THREE.Mesh(torusGeo, torusMat);
     this.cyberGroup.add(this.torus);
@@ -242,10 +263,11 @@ export class SceneManager {
     }
     haloGeo.setAttribute('position', new THREE.BufferAttribute(haloPos, 3));
     const haloMat = new THREE.PointsMaterial({
-      size: 0.09,
-      color: 0x00f2fe,
+      size: 0.08,
+      color: 0x0284c7,
       transparent: true,
-      opacity: 0.7
+      opacity: 0.45,
+      blending: THREE.NormalBlending
     });
     this.cyberGroup.add(new THREE.Points(haloGeo, haloMat));
     this.scene.add(this.cyberGroup);
@@ -279,9 +301,9 @@ export class SceneManager {
 
   updateHUD() {
     const modeLabels = {
-      neural: 'NEURAL_LATTICE',
-      matrix: 'QUANTUM_MATRIX',
-      cyber: 'CYBER_TORUS'
+      neural: 'NEURAL LATTICE',
+      matrix: 'QUANTUM MATRIX',
+      cyber: 'TORUS TOPOLOGY'
     };
     const nodeCounts = {
       neural: '14.2K NODES',
@@ -290,7 +312,7 @@ export class SceneManager {
     };
 
     if (this.telemetryEls.mode) {
-      this.telemetryEls.mode.innerHTML = `<span class="pulse-indicator"></span> MODE: ${modeLabels[this.currentMode] || 'CORE'}`;
+      this.telemetryEls.mode.innerHTML = `<span class="pulse-indicator"></span> ${modeLabels[this.currentMode] || 'CORE'}`;
     }
     if (this.telemetryEls.nodes) {
       this.telemetryEls.nodes.textContent = nodeCounts[this.currentMode] || 'ACTIVE';
@@ -299,9 +321,9 @@ export class SceneManager {
 
   triggerPulse() {
     if (this.cyanLight) {
-      this.cyanLight.intensity = 110;
+      this.cyanLight.intensity = 2.8;
       setTimeout(() => {
-        if (this.cyanLight) this.cyanLight.intensity = 55;
+        if (this.cyanLight) this.cyanLight.intensity = 1.8;
       }, 280);
     }
   }
@@ -426,6 +448,10 @@ export class SceneManager {
       this.neuralGroup.rotation.y = time * 0.28 + this.mouse.x * 0.5;
       this.neuralGroup.rotation.x = Math.sin(time * 0.25) * 0.12 - this.mouse.y * 0.35;
       this.nucleus.rotation.y = -time * 0.45;
+      if (this.solidCore) {
+        this.solidCore.rotation.y = time * 0.3;
+        this.solidCore.rotation.x = -time * 0.2;
+      }
       this.ring1.rotation.z = time * 0.5;
       this.ring2.rotation.x = time * 0.35;
 

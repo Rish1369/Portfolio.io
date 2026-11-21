@@ -6,7 +6,7 @@
   <title>Rishabh Kumar — Backend Systems &amp; AI Engineer | Three.js Portfolio</title>
   
   <meta name="description" content="Portfolio of Rishabh Kumar, Backend Systems &amp; AI Engineer specializing in distributed architectures, high-throughput telemetry, and LLM reasoning agents." />
-  <meta name="theme-color" content="#07080a" />
+  <meta name="theme-color" content="#faf9f6" />
   <link rel="canonical" href="https://rishabhkumar.dev/" />
 
   <!-- Open Graph / Facebook -->
@@ -72,13 +72,13 @@
   <a href="#hero" class="skip-link">Skip to main content</a>
 
   <!-- ========================================================================
-       WALK-IN PRELOADER (Inspired by Akib Zawayed Reference)
+       WALK-IN PRELOADER (Clean Warm Editorial)
        ======================================================================== -->
   <div class="preloader" aria-label="Loading portfolio experience">
     <div class="preloader__top">
       <div class="preloader__brand">
         <span class="pulse-indicator"></span>
-        <span>SYS.INITIALIZE // RISHABH_KUMAR</span>
+        <span>RISHABH KUMAR • PORTFOLIO</span>
       </div>
       <button class="preloader__skip" data-cursor-label="Skip">SKIP INTRO [ESC]</button>
     </div>
@@ -88,7 +88,7 @@
       <div class="preloader__bar">
         <div class="preloader__bar-fill"></div>
       </div>
-      <div class="preloader__status">&gt; BOOTING WEBGL CORE ENGINE...</div>
+      <div class="preloader__status">Loading interactive experience...</div>
     </div>
 
     <div class="preloader__bottom">
@@ -108,9 +108,15 @@
        FLOATING GLASS NAVBAR
        ======================================================================== -->
   <header class="site-nav">
-    <a href="#hero" class="nav__logo" data-cursor-label="To Top">
-      <div class="nav__logo-mark">RK</div>
-      <span>Rishabh Kumar</span>
+    <a href="#hero" class="nav__profile" data-cursor-label="Rishabh Kumar">
+      <div class="nav__avatar-wrap">
+        <img src="/avatar.jpg" alt="Rishabh Kumar" class="nav__avatar" width="32" height="32" />
+        <span class="nav__status-dot" title="Available for Summer / Fall 2026"></span>
+      </div>
+      <div class="nav__profile-meta">
+        <span class="nav__profile-name">Rishabh Kumar</span>
+        <span class="nav__profile-role">Backend &amp; AI Systems</span>
+      </div>
     </a>
 
     <nav class="nav__menu" aria-label="Main Navigation">
@@ -150,8 +156,14 @@
     <div class="mobile-drawer__panel">
       <div class="mobile-drawer__head">
         <div class="mobile-drawer__brand">
-          <span class="nav__logo-mark">RK</span>
-          <span>Rishabh Kumar</span>
+          <div class="nav__avatar-wrap">
+            <img src="/avatar.jpg" alt="Rishabh Kumar" class="nav__avatar" width="32" height="32" />
+            <span class="nav__status-dot"></span>
+          </div>
+          <div class="nav__profile-meta">
+            <span class="nav__profile-name">Rishabh Kumar</span>
+            <span class="nav__profile-role">Backend &amp; AI</span>
+          </div>
         </div>
         <button class="mobile-drawer__close" id="mobile-drawer-close" aria-label="Close navigation menu">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -254,13 +266,7 @@
           <!-- Right Column: Interactive 3D Stage -->
           <div class="hero__col-visual">
             <div class="hero__viewport-card" id="hero-viewport-card">
-              <!-- Corner Crosshairs -->
-              <span class="hud-crosshud tl">+</span>
-              <span class="hud-crosshud tr">+</span>
-              <span class="hud-crosshud bl">+</span>
-              <span class="hud-crosshud br">+</span>
-
-              <!-- Top HUD info (Dynamic telemetry) -->
+              <!-- Top HUD info -->
               <div class="hud-bar-top">
                 <span class="hud-pill" id="hero-telemetry-mode"><span class="pulse-indicator"></span> THREE.JS CORE</span>
                 <span class="hud-sub" id="hero-telemetry-nodes">14.2K NODES</span>
@@ -269,10 +275,10 @@
               <!-- 3D Canvas Mount Point -->
               <div id="hero-3d-mount" class="hero__3d-mount" data-cursor-label="Drag 3D"></div>
 
-              <!-- Bottom HUD info (Dynamic FPS) -->
+              <!-- Bottom HUD info -->
               <div class="hud-bar-bottom">
-                <span class="hud-label">TELEMETRY: ACTIVE</span>
-                <span class="hud-val" id="hero-telemetry-fps">60 FPS • INTERACTIVE</span>
+                <span class="hud-label">Interactive Stage</span>
+                <span class="hud-val" id="hero-telemetry-fps">60 FPS</span>
               </div>
             </div>
 
@@ -516,7 +522,7 @@
                 <textarea id="message" name="message" class="form-textarea" placeholder="Tell me about the engineering challenges or role requirements..." required></textarea>
               </div>
               <button type="submit" class="btn btn--primary" data-cursor-label="Send">
-                <span>Transmit Message</span>
+                <span>Send Message</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
               </button>
             </form>
