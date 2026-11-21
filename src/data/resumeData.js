@@ -46,12 +46,9 @@ export const resumeData = {
       description: "Spearheaded LLM log ingestion connectors and telemetry governance for Nimbus Uno, a bank-grade GenAI observability and risk management platform.",
       techStack: ["Python", "FastAPI", "Django", "Celery", "Redis", "ClickHouse", "Elasticsearch", "AWS Bedrock", "Azure AI Foundry", "LangSmith", "OpenTelemetry"],
       highlights: [
-        "Engineered production Python connectors that pull LLM logs from AWS Bedrock, Azure AI Foundry, and LangSmith into Nimbus Uno, scaling supported LLM providers from 1 to 4 and opening onboarding for enterprise AWS and Azure clients.",
-        "Architected an OpenTelemetry normalizer that standardizes heterogeneous log formats across providers and strips PII, API keys, and sensitive authorization tokens before indexing into ClickHouse and Elasticsearch; backed by 2,500+ lines of unit and integration tests.",
-        "Implemented fine-grained Role-Based Access Control (RBAC) across FastAPI and Django so only authorized auditors inspect raw prompts and responses; queries for unauthorized users automatically mask sensitive text while preserving latency, token usage, and cost analytics.",
-        "Constructed a multi-worker connector sync pipeline with real-time step-by-step progress via Celery, automated credential/network health pre-checks, and historical backfill mechanisms with duplicate elimination, slashing sync failures.",
-        "Integrated connector job lifecycles with the Trigger Manager via Django signals to trigger automated evaluations upon sync completion and dispatch alert notifications on failures.",
-        "Built high-throughput run-history APIs featuring date/status filters, multi-column search, and server-side pagination for tens of thousands of runs, resolving a critical UTF-8 encoding bug that caused garbled previews."
+        "<strong>Multi-Cloud LLM Connectors:</strong> Engineered production Python connectors for AWS Bedrock, Azure AI Foundry, and LangSmith, expanding supported cloud providers from 1 to 4 for enterprise client onboarding.",
+        "<strong>Telemetry Normalizer & Masking:</strong> Architected an OpenTelemetry pipeline standardizing heterogeneous provider logs with automated PII redaction and real-time RBAC prompt masking in ClickHouse and Elasticsearch (backed by 2,500+ lines of tests).",
+        "<strong>Async Task Orchestration:</strong> Constructed a multi-worker Celery and Redis sync pipeline featuring real-time health pre-checks and duplicate-free backfill, eliminating sync failures across tens of thousands of runs."
       ]
     },
     {
@@ -63,10 +60,9 @@ export const resumeData = {
       description: "Developed declarative validation engines for mission-critical enterprise batch scheduling (Control-M) and automated database auditing.",
       techStack: ["Python", "Control-M", "T-SQL", "Microsoft SQL Server", "Enterprise Batch Architecture", "RBAC"],
       highlights: [
-        "Architected a configurable data validation engine for enterprise job scheduling metadata (Control-M), transitioning from brittle hardcoded checks to a declarative rule framework that preemptively catches configuration conflicts prior to batch execution.",
-        "Designed and rolled out 25+ automated validation rules, preempting severe runtime failures including Quantitative Resource (QR) misallocations, circular references, and missing job dependencies.",
-        "Profiled and optimized legacy SQL stored procedures, reducing batch job logging overhead by ~400 MB/month (20% reduction) with zero telemetry loss.",
-        "Engineered automated audit procedures in Microsoft SQL Server for Role-Based Access Control (RBAC), replacing slow manual GUI lookups with instant multi-role permission inspection across thousands of database entities."
+        "<strong>Declarative Validation Engine:</strong> Architected a rules-driven framework for Control-M metadata, rolling out 25+ automated validation constraints that preempted runtime Quantitative Resource conflicts.",
+        "<strong>Database Storage Profiling:</strong> Profiled and optimized legacy SQL stored procedures, reducing recurring batch logging overhead by 20% (~400 MB/month) with zero telemetry loss.",
+        "<strong>Automated Permissions Auditing:</strong> Built SQL Server audit procedures for Role-Based Access Control, replacing slow manual GUI lookups with instant multi-role permission inspection."
       ]
     },
     {
@@ -78,9 +74,9 @@ export const resumeData = {
       description: "Led frontend and backend engineering initiatives across chapter flagship projects, mentored 100+ junior developers, and organized campus hackathons.",
       techStack: ["React", "TypeScript", "Node.js", "Python", "FastAPI", "PostgreSQL", "Docker"],
       highlights: [
-        "Architected high-throughput event portals handling 1,500+ concurrent participant registrations with zero downtime.",
-        "Mentored student engineers on API design, asynchronous task workers, database normalization, and Git best practices.",
-        "Designed hands-on workshops on Docker containerization, WebGL/Three.js creative development, and FastAPI microservices."
+        "<strong>High-Concurrency Event Portals:</strong> Architected chapter portals supporting 1,500+ concurrent participant registrations with zero downtime.",
+        "<strong>Technical Mentorship & Workshops:</strong> Mentored 100+ junior developers on API architecture, Docker containerization, and Three.js creative development.",
+        "<strong>Engineering Best Practices:</strong> Established code review standards, CI/CD automated checks, and Git branching workflows across hackathon development squads."
       ]
     }
   ],
