@@ -3,7 +3,7 @@ export const githubFallback = {
     login: "Rish1369",
     name: "Rishabh Kumar",
     avatar_url: "/avatar.jpg",
-    bio: "Backend Systems & AI Engineer | Information Technology @ Army Institute of Technology, Pune",
+    bio: "Backend and AI systems engineer. B.E. Information Technology at Army Institute of Technology, Pune.",
     public_repos: 27,
     followers: 3,
     following: 5,
@@ -13,7 +13,7 @@ export const githubFallback = {
   repos: [
     {
       name: "Code-Sense",
-      description: "Production-ready developer assistant. Paste a GitHub repository URL, index the codebase, and chat with it in natural language. Sub-second top-k FAISS search and exact line references.",
+      description: "AST-chunked codebase Q&A agent with local all-MiniLM-L6-v2 embeddings, on-disk FAISS search, and exact file and line citations.",
       html_url: "https://github.com/Rish1369/Code-Sense",
       language: "Python",
       stargazers_count: 0,
@@ -23,7 +23,7 @@ export const githubFallback = {
     },
     {
       name: "RevRecover-AI",
-      description: "Full-stack fintech solution automating the payment dunning & recovery process for merchants. FastAPI backend, React dashboard, Groq/Llama AI diagnosis, Celery/Redis queues, HMAC webhooks.",
+      description: "Payment failure diagnosis and dunning scheduler using FastAPI, HMAC-SHA256 webhooks, Celery/Redis queues, and a SHA-256 audit ledger.",
       html_url: "https://github.com/Rish1369/RevRecover-AI",
       language: "Python",
       stargazers_count: 0,
@@ -33,7 +33,7 @@ export const githubFallback = {
     },
     {
       name: "EcoMonitor",
-      description: "Asynchronous job-processing backend. Clients receive immediate UUID acknowledgements while decoupled worker pools execute background tasks with real-time state telemetry.",
+      description: "Asynchronous job-processing backend returning immediate UUID acknowledgements while worker pools track execution state.",
       html_url: "https://github.com/Rish1369/EcoMonitor",
       language: "Python",
       stargazers_count: 0,
@@ -43,7 +43,7 @@ export const githubFallback = {
     },
     {
       name: "CryptoPulse",
-      description: "Automated batch ETL pipeline for cryptocurrency market data with automated schema validation, anomaly detection, and partitioned time-series storage.",
+      description: "Batch ETL pipeline for market data with schema validation, anomaly checks, and partitioned time-series storage.",
       html_url: "https://github.com/Rish1369/CryptoPulse",
       language: "Python",
       stargazers_count: 0,
@@ -53,7 +53,7 @@ export const githubFallback = {
     },
     {
       name: "SHEield",
-      description: "Emergency distress & safety response platform. Audio distress frequency analysis, Google Maps safe haven routing, and automated Twilio SOS dispatch. Rank 1 GDSC Enliven Winner.",
+      description: "Acoustic distress detection, Google Maps safe-route weighting, and Twilio SOS alert dispatch. Rank 1 at GDSC Enliven.",
       html_url: "https://github.com/Rish1369/SHEield",
       language: "TypeScript",
       stargazers_count: 0,
@@ -63,7 +63,7 @@ export const githubFallback = {
     },
     {
       name: "order-service",
-      description: "Microservice for managing e-commerce orders with integration test suites written using Testcontainers and robust event messaging.",
+      description: "Order management microservice in Java and Spring Boot with Testcontainers integration test suites.",
       html_url: "https://github.com/Rish1369/order-service",
       language: "Java",
       stargazers_count: 0,
@@ -73,7 +73,7 @@ export const githubFallback = {
     },
     {
       name: "inventory-service",
-      description: "High-concurrency inventory allocation microservice with transactional isolation and integration testing.",
+      description: "Inventory allocation microservice with transactional isolation and integration tests.",
       html_url: "https://github.com/Rish1369/inventory-service",
       language: "Java",
       stargazers_count: 0,
@@ -83,7 +83,7 @@ export const githubFallback = {
     },
     {
       name: "product-service",
-      description: "Product catalog microservice with optimized read caching and resilient database connection pooling.",
+      description: "Product catalog microservice with read caching and connection pooling.",
       html_url: "https://github.com/Rish1369/product-service",
       language: "Java",
       stargazers_count: 0,
@@ -93,7 +93,7 @@ export const githubFallback = {
     },
     {
       name: "MultiVendor-Ecommerce",
-      description: "Multi-vendor e-commerce marketplace platform featuring merchant portals, buyer dashboards, and role-based permissions.",
+      description: "Multi-vendor marketplace application with merchant portals, buyer dashboards, and role-based permissions.",
       html_url: "https://github.com/Rish1369/MultiVendor-Ecommerce",
       language: "TypeScript",
       stargazers_count: 0,
@@ -103,7 +103,7 @@ export const githubFallback = {
     },
     {
       name: "Leave-Management",
-      description: "Online leave management and workflow approval software engineered for the Army Institute of Technology, Pune.",
+      description: "Leave request and tiered approval portal built for Army Institute of Technology, Pune.",
       html_url: "https://github.com/Rish1369/Leave-Management",
       language: "JavaScript",
       stargazers_count: 0,
@@ -113,7 +113,7 @@ export const githubFallback = {
     },
     {
       name: "askNext",
-      description: "Technical Q&A platform where developers post questions, vote on answers, and participate in threaded technical discussions.",
+      description: "Technical Q&A forum with threaded discussions and answer voting.",
       html_url: "https://github.com/Rish1369/askNext",
       language: "TypeScript",
       stargazers_count: 0,
@@ -123,7 +123,7 @@ export const githubFallback = {
     },
     {
       name: "load_forecasting",
-      description: "Forecasting electric power load of Delhi using ARIMA, RNN, LSTM, and GRU deep learning models.",
+      description: "Electric power load forecasting for Delhi comparing ARIMA, RNN, LSTM, and GRU models.",
       html_url: "https://github.com/Rish1369/load_forecasting",
       language: "Python",
       stargazers_count: 0,

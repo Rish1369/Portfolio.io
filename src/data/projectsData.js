@@ -1,188 +1,182 @@
 export const projectsData = [
   {
-    id: "codesense",
-    title: "CodeSense",
-    subtitle: "Autonomous Codebase Q&A Agent with Semantic AST Chunking",
-    category: "AI & LLM Systems",
-    featured: true,
-    github: "https://github.com/Rish1369/Code-Sense",
-    badge: "Production RAG Agent",
-    year: "2026",
-    summary: "A production-grade developer assistant that indexes GitHub repositories along syntax AST boundaries, performs on-disk FAISS vector search, and reasons over questions with exact file and line citations.",
-    tech: ["Python", "FastAPI", "LangChain", "FAISS", "HuggingFace", "Streamlit", "GitPython"],
-    metrics: [
-      { label: "Retrieval Latency", value: "< 250ms" },
-      { label: "Indexing Cost", value: "$0.00 (Zero API Cost)" },
-      { label: "Accuracy Citation", value: "Exact File & Line" }
-    ],
-    architecture: {
-      ingestion: "GitPython clones repository -> AST syntax parser splits files along class/function boundaries (Python, JS, TS) preserving lexical context.",
-      embedding: "Local all-MiniLM-L6-v2 embeddings generate dense 384-dimensional vectors stored in an on-disk FAISS index for high-speed top-k search without recurring API billing.",
-      agent: "LangChain ReAct reasoning loop empowered with custom tools (search_index, inspect_file_range, summarize_code) and sliding window memory.",
-      output: "Delivers comprehensive answers with highlighted snippets, file citations, and interactive query streaming in Streamlit."
-    },
-    keyHighlights: [
-      "Syntax-boundary chunking prevents split classes or fragmented functions, ensuring retrieved segments retain complete lexical semantic integrity.",
-      "Completely self-hosted embedding pipeline utilizing local HuggingFace Sentence Transformers with zero external API expenses.",
-      "Autonomous ReAct agent with tools to dynamically inspect line ranges and traverse dependency trees."
-    ]
-  },
-  {
-    id: "revrecover-ai",
-    title: "RevRecover AI",
-    subtitle: "Intelligent Payment Dunning & Recovery Platform",
-    category: "Fintech & Distributed Systems",
-    featured: true,
-    github: "https://github.com/Rish1369/RevRecover-AI",
-    badge: "Event-Driven AI Engine",
-    year: "2026",
-    summary: "Full-stack payment recovery platform automating failed transaction diagnosis, retry scheduling with merchant guardrails, and tamper-evident SHA-256 audit chaining.",
-    tech: ["Python", "FastAPI", "Groq", "Llama 3", "Celery", "Redis", "PostgreSQL", "React", "Razorpay"],
-    metrics: [
-      { label: "Recovery Rate Boost", value: "+34%" },
-      { label: "Webhook Latency", value: "< 12ms" },
-      { label: "Audit Integrity", value: "SHA-256 Chained" }
-    ],
-    architecture: {
-      diagnosis: "AI failure diagnosis module powered by Groq Llama 3 combined with deterministic merchant heuristics to classify root causes (bank downtime, mandate lapse, balance deficit).",
-      ingestion: "Event-driven FastAPI service listening to Razorpay payment webhooks with HMAC-SHA256 signature verification and idempotency keys to ensure zero duplicate debits.",
-      scheduling: "Asynchronous Celery and Redis retry queues with configurable merchant guardrails (cooldown periods, contact hour rules, maximum attempts).",
-      audit: "Append-only SHA-256 hash-chained cryptographic ledger securing every recovery policy action against tampering."
-    },
-    keyHighlights: [
-      "Ultra-low latency webhook processing with HMAC-SHA256 signature validation and idempotency protection against duplicate charge attempts.",
-      "Confidence-scored recovery suggestions generated dynamically based on issuing bank failure patterns.",
-      "Cryptographic SHA-256 append-only ledger ensuring auditable compliance for financial merchant policies."
-    ]
-  },
-  {
-    id: "sheield",
-    title: "SHEield (Shield AI)",
-    subtitle: "AI Distress Detection & Emergency Response Platform",
-    category: "AI & Mobile Security",
-    featured: true,
-    github: "https://github.com/Rish1369/SHEield",
-    badge: "🏆 Rank 1 GDSC Enliven",
-    year: "2025",
-    summary: "Intelligent personal safety system with real-time acoustic distress frequency analysis, Google Maps safe route navigation, and automated multi-channel emergency alert dispatch.",
-    tech: ["TypeScript", "JavaScript", "Python", "Google Maps API", "Twilio", "Web Audio API"],
-    metrics: [
-      { label: "Hackathon Placement", value: "Rank 1 Winner" },
-      { label: "Alert Dispatch", value: "< 3 seconds" },
-      { label: "Dispatch Channels", value: "SMS + WhatsApp + SOS" }
-    ],
-    architecture: {
-      audio: "Continuous edge acoustic classifier running in-browser/mobile detecting scream frequencies and distress keywords with low false-positive thresholding.",
-      dispatch: "Automated emergency dispatch through Twilio API sending real-time GPS coordinates via SMS, WhatsApp, and automated emergency services triggers.",
-      routing: "Safe routing algorithm utilizing Google Maps Places API to guide victims towards illuminated public venues, police posts, and verified safe zones."
-    },
-    keyHighlights: [
-      "Won 1st Place at GDSC Enliven Hackathon out of dozens of competitive engineering teams.",
-      "Multi-channel alerting sends real-time live GPS tracking links to emergency contacts within 3 seconds of distress trigger.",
-      "Safe-haven routing prioritizes 24/7 public spaces and active security posts over the shortest distance."
-    ]
-  },
-  {
     id: "nimbus-uno",
     title: "Nimbus Uno Connectors",
-    subtitle: "Enterprise GenAI Observability & Telemetry Normalizer",
-    category: "Cloud & Distributed Systems",
+    subtitle: "Multi-cloud LLM telemetry ingestion and masking",
+    category: "Cloud and Distributed Systems",
     featured: true,
-    github: "https://github.com/Rish1369/Code-Sense",
-    badge: "Solytics Partners Internship",
+    github: "https://github.com/Rish1369",
+    badge: "Solytics Partners",
     year: "2026",
-    summary: "Multi-cloud telemetry ingestion pipeline pulling LLM logs from AWS Bedrock, Azure AI Foundry, and LangSmith into ClickHouse with OpenTelemetry standardization and RBAC masking.",
-    tech: ["Python", "OpenTelemetry", "ClickHouse", "Elasticsearch", "FastAPI", "Django", "Celery", "AWS Bedrock", "Azure AI Foundry"],
+    problem: "LLM execution logs across AWS Bedrock, Azure AI Foundry, and LangSmith used incompatible schemas and exposed raw prompts containing tokens and PII.",
+    decision: "Built decoupled Celery and Redis worker daemons to normalize telemetry into OpenTelemetry spans, strip sensitive fields before persistence, and store records across ClickHouse and Elasticsearch.",
+    result: "Expanded provider coverage from 1 to 4 clouds, enforced RBAC prompt masking at query time, and verified sync reliability with 2,500+ lines of unit and integration tests.",
+    summary: "LLM execution logs across AWS Bedrock, Azure AI Foundry, and LangSmith arrived in incompatible schemas with exposed prompt tokens. Built Celery and Redis workers to normalize traces into OpenTelemetry spans, mask PII before persistence, and write to ClickHouse and Elasticsearch. Expanded provider support from 1 to 4 clouds with 2,500+ lines of tests.",
+    tech: ["Python", "OpenTelemetry", "ClickHouse", "Elasticsearch", "FastAPI", "Django", "Celery", "Redis", "AWS Bedrock", "Azure AI Foundry"],
     metrics: [
-      { label: "Providers Supported", value: "1 -> 4 Providers" },
-      { label: "Test Coverage", value: "2,500+ Lines" },
-      { label: "Query Anonymization", value: "Real-time RBAC" }
+      { label: "Providers supported", value: "1 to 4" },
+      { label: "Test coverage", value: "2,500+ lines" },
+      { label: "Prompt protection", value: "RBAC masking" }
     ],
     architecture: {
-      connectors: "Independent worker daemons polling and streaming LLM execution logs from AWS Bedrock, Azure AI Foundry, and LangSmith.",
-      normalization: "OpenTelemetry compliant transformation layer harmonizing schemas, calculating latency, prompt token counts, and cost metrics.",
-      security: "Cryptographic masking filter stripping API tokens, passwords, and sensitive PII from prompt inputs before persistence in ClickHouse.",
-      storage: "Columnar ClickHouse cluster for sub-second analytical aggregations paired with Elasticsearch for full-text prompt inspection."
+      ingestion: "Independent Celery workers poll and stream execution traces from AWS Bedrock, Azure AI Foundry, and LangSmith with duplicate-free backfill.",
+      normalization: "An OpenTelemetry layer standardizes schemas and computes request latency, token counts, and model cost fields.",
+      security: "Pre-persistence filters redact API tokens, credentials, and PII, paired with query-time RBAC masking.",
+      storage: "ClickHouse handles columnar aggregations while Elasticsearch indexes payload fields for full-text lookup."
     },
     keyHighlights: [
-      "Expanded enterprise provider connectivity from 1 to 4 cloud providers, unlocking immediate client onboarding.",
-      "Engineered comprehensive test harness featuring over 2,500 lines of robust unit and integration testing.",
-      "Implemented zero-trust RBAC ensuring unauthorized queries never expose raw prompt and completion contents."
+      "Expanded cloud provider connectivity from 1 to 4 providers for enterprise client onboarding.",
+      "Added 2,500+ lines of unit and integration tests covering backfill, schema mapping, and failure retries.",
+      "Enforced RBAC query masking so restricted roles cannot read unmasked prompt or completion text."
     ]
   },
   {
     id: "control-m-engine",
     title: "Control-M Declarative Engine",
-    subtitle: "Enterprise Batch Validation & Scheduling Governance",
+    subtitle: "Batch scheduling validation and SQL log profiling",
     category: "Enterprise Systems",
-    featured: false,
+    featured: true,
     github: "https://github.com/Rish1369",
-    badge: "AllianceBernstein Internship",
+    badge: "AllianceBernstein",
     year: "2026",
-    summary: "Declarative validation framework for BMC Control-M batch scheduling metadata, replacing hardcoded rules and eliminating Quantitative Resource misallocations.",
-    tech: ["Python", "Control-M", "T-SQL", "Microsoft SQL Server", "Batch Architecture"],
+    problem: "Hardcoded batch checks allowed Quantitative Resource misallocations to reach runtime while verbose SQL Server procedures wrote ~2 GB of routine logs per month.",
+    decision: "Parsed Control-M XML and JSON definitions into a dependency graph evaluated against 25+ declarative rules, and profiled stored procedures in T-SQL to gate debug logging.",
+    result: "Preempted scheduling conflicts before deployment, cut recurring database log volume by 20% (~400 MB/month), and automated RBAC permission audits.",
+    summary: "Hardcoded batch checks let Quantitative Resource conflicts reach runtime while stored procedures generated unnecessary database logs. Compiled Control-M XML/JSON definitions into a dependency graph checked against 25+ declarative rules, and profiled T-SQL procedures. Caught schedule conflicts pre-deployment and cut log overhead by 20% (~400 MB/month).",
+    tech: ["Python", "Control-M", "T-SQL", "Microsoft SQL Server", "RBAC"],
     metrics: [
-      { label: "Validation Rules", value: "25+ Automated Rules" },
-      { label: "Database Log Cut", value: "20% (~400 MB/mo)" },
-      { label: "Schedule Conflicts", value: "Preempted at Build" }
+      { label: "Validation rules", value: "25+ rules" },
+      { label: "Database log cut", value: "20% (~400 MB/mo)" },
+      { label: "Conflict detection", value: "Pre-deployment" }
     ],
     architecture: {
-      parser: "Ingests raw Control-M XML/JSON scheduling definitions and compiles an internal dependency graph.",
-      rules: "Evaluates 25+ declarative validation constraints ensuring resource limits, execution windows, and cyclic dependencies are valid.",
-      auditing: "Automated stored procedures in MS SQL Server generating instant RBAC compliance matrix for all batch job entities."
+      parser: "Ingests Control-M XML and JSON job definitions and builds an internal directed dependency graph.",
+      rules: "Evaluates 25+ declarative constraints covering resource allocations, execution windows, and cyclic dependencies.",
+      auditing: "SQL Server stored procedures generate multi-role RBAC permission matrices without manual GUI checks."
     },
     keyHighlights: [
-      "Slashing routine database logging overhead by ~400 MB per month through procedural SQL profiling.",
-      "Replaced slow manual permissions audits with automated multi-role inspection scripts."
+      "Cut recurring database logging by 20% (~400 MB/month) via procedural T-SQL profiling with no telemetry loss.",
+      "Preempted Quantitative Resource allocation conflicts before batch schedules reached production.",
+      "Replaced manual GUI permission reviews with automated multi-role SQL audit procedures."
+    ]
+  },
+  {
+    id: "codesense",
+    title: "CodeSense",
+    subtitle: "Local repository Q&A with AST chunking and FAISS",
+    category: "AI and LLM Systems",
+    featured: true,
+    github: "https://github.com/Rish1369",
+    badge: "Code Indexing",
+    year: "2026",
+    problem: "Fixed-size token chunking splits functions and classes mid-definition, degrading code retrieval accuracy and driving up hosted embedding API costs.",
+    decision: "Parsed repositories along Python, JavaScript, and TypeScript AST boundaries, indexed 384-dimensional local all-MiniLM-L6-v2 embeddings in FAISS, and wired a ReAct tool loop for file inspection.",
+    result: "Achieved under 250 ms top-k retrieval latency at zero external embedding API cost, returning answers grounded in exact file paths and line numbers.",
+    summary: "Fixed-size token splitting fragments functions and loses lexical scope during code search. Built an AST parser for Python, JavaScript, and TypeScript paired with local all-MiniLM-L6-v2 embeddings in an on-disk FAISS index and a ReAct inspection loop. Delivers sub-250 ms retrieval with exact file and line citations at $0 embedding cost.",
+    tech: ["Python", "FastAPI", "LangChain", "FAISS", "HuggingFace", "Streamlit", "GitPython"],
+    metrics: [
+      { label: "Retrieval latency", value: "< 250 ms" },
+      { label: "Embedding cost", value: "$0.00 local" },
+      { label: "Citations", value: "File and line" }
+    ],
+    architecture: {
+      ingestion: "GitPython clones target repositories and an AST parser splits files along class and function boundaries.",
+      embedding: "Local all-MiniLM-L6-v2 models generate 384-dimensional vectors persisted in an on-disk FAISS index.",
+      agent: "A ReAct loop calls search_index, inspect_file_range, and summarize_code tools with sliding-window context.",
+      output: "Streamlit renders streamed responses with highlighted code snippets, file paths, and line ranges."
+    },
+    keyHighlights: [
+      "AST-boundary chunking preserves complete function and class definitions across Python, JS, and TS files.",
+      "Self-hosted Sentence Transformers embedding pipeline eliminates external embedding API fees.",
+      "Tool-assisted line-range inspection verifies exact symbol definitions before answering."
+    ]
+  },
+  {
+    id: "revrecover-ai",
+    title: "RevRecover AI",
+    subtitle: "Event-driven payment failure diagnosis and dunning",
+    category: "Fintech and Distributed Systems",
+    featured: true,
+    github: "https://github.com/Rish1369/RevRecover-AI",
+    badge: "Payment Recovery",
+    year: "2026",
+    problem: "Failed payment webhooks often retry blindly, risking duplicate debits, missing root-cause classification, and lacking tamper-evident merchant audit trails.",
+    decision: "Built a FastAPI webhook consumer with HMAC-SHA256 verification and idempotency keys, Celery and Redis retry queues constrained by merchant guardrails, and an append-only SHA-256 hash chain.",
+    result: "Processed webhooks in under 12 ms with zero duplicate charges and generated structured failure diagnoses backed by an immutable audit ledger.",
+    summary: "Blind payment retries risk duplicate debits and leave merchants without failure context or compliance records. Built a FastAPI webhook service with HMAC-SHA256 verification, idempotency keys, Celery/Redis retry queues under merchant cooldown guardrails, and a SHA-256 hash-chained ledger. Processes webhooks in under 12 ms with verifiable audit integrity.",
+    tech: ["Python", "FastAPI", "Groq", "Llama 3", "Celery", "Redis", "PostgreSQL", "React", "Razorpay"],
+    metrics: [
+      { label: "Duplicate debits", value: "0 (idempotent)" },
+      { label: "Webhook latency", value: "< 12 ms" },
+      { label: "Audit ledger", value: "SHA-256 chain" }
+    ],
+    architecture: {
+      ingestion: "FastAPI validates Razorpay HMAC-SHA256 signatures and enforces idempotency keys on every webhook event.",
+      diagnosis: "Deterministic rules combined with Groq Llama 3 classify bank downtime, mandate lapses, and balance failures.",
+      scheduling: "Celery and Redis schedule retries within merchant-configured cooldowns, contact hours, and attempt caps.",
+      audit: "Each policy change and retry decision appends a SHA-256 hash-linked row to PostgreSQL."
+    },
+    keyHighlights: [
+      "Sub-12 ms webhook ingestion guarded by HMAC-SHA256 verification and idempotency keys.",
+      "Configurable merchant guardrails enforce retry windows, cooldowns, and maximum attempt limits.",
+      "Append-only SHA-256 hash chain records every recovery action for audit verification."
+    ]
+  },
+  {
+    id: "sheield",
+    title: "SHEield",
+    subtitle: "Acoustic distress detection and multi-channel SOS dispatch",
+    category: "Mobile and Edge Systems",
+    featured: false,
+    github: "https://github.com/Rish1369/SHEield",
+    badge: "Rank 1, GDSC Enliven",
+    year: "2025",
+    problem: "Manual SOS apps fail when a person cannot unlock or reach their phone, and shortest-path navigation ignores poorly lit routes at night.",
+    decision: "Implemented an in-browser Web Audio API frequency classifier tied to Twilio SMS and WhatsApp location dispatch and Google Maps routing weighted toward 24/7 public venues.",
+    result: "Dispatched live GPS alerts across multiple channels within 3 seconds of trigger detection and placed 1st at the GDSC Enliven Hackathon.",
+    summary: "Manual SOS triggers fail when a user cannot interact with a screen, and shortest-path maps ignore route safety. Paired a Web Audio API distress classifier with Twilio SMS/WhatsApp dispatch and Google Maps routing toward lit public venues and police posts. Dispatched GPS alerts in under 3 seconds and won 1st place at GDSC Enliven.",
+    tech: ["TypeScript", "JavaScript", "Python", "Google Maps API", "Twilio", "Web Audio API"],
+    metrics: [
+      { label: "Hackathon result", value: "Rank 1 winner" },
+      { label: "Alert dispatch", value: "< 3 seconds" },
+      { label: "Alert channels", value: "SMS, WhatsApp, SOS" }
+    ],
+    architecture: {
+      audio: "Continuous Web Audio API classifier monitors distress frequencies and keywords with false-positive thresholding.",
+      dispatch: "Twilio API sends live GPS coordinates over SMS and WhatsApp to designated emergency contacts.",
+      routing: "Google Maps Places API weights routes toward illuminated public spaces and police stations."
+    },
+    keyHighlights: [
+      "Placed 1st at the GDSC Enliven Hackathon.",
+      "Delivered multi-channel GPS alerts via SMS and WhatsApp in under 3 seconds.",
+      "Prioritized open public venues and security posts in route selection."
     ]
   },
   {
     id: "leave-sphere",
     title: "LeaveSphere Enterprise",
-    subtitle: "Hierarchical Leave & Workforce Management Platform",
+    subtitle: "Hierarchical leave workflow and transactional quota tracking",
     category: "Full-Stack Systems",
     featured: false,
     github: "https://github.com/Rish1369/LeaveSphere-Enterprise",
-    badge: "Full-Stack Portal",
+    badge: "Workflow System",
     year: "2025",
-    summary: "Production-ready enterprise employee management suite with tiered approval workflows, automated entitlement accruals, and role-based audit access.",
+    problem: "Concurrent leave submissions and multi-tier approvals caused quota double-booking and stale departmental coverage counts.",
+    decision: "Modeled approvals as a state machine across team leads, department heads, and HR backed by PostgreSQL transactional isolation and JWT role scoping.",
+    result: "Prevented concurrent quota overdraws at the database layer and kept approval turnaround under 24 hours across organizational tiers.",
+    summary: "Concurrent leave requests and manual handoffs risked quota double-booking across approval tiers. Built a state-machine workflow in Node.js and Express backed by PostgreSQL transactional isolation and JWT role scoping. Eliminated concurrent overdraws and kept approvals under 24 hours.",
     tech: ["React", "Node.js", "Express", "PostgreSQL", "Tailwind CSS", "JWT"],
     metrics: [
-      { label: "Approval Latency", value: "< 24 Hours" },
-      { label: "Concurrency", value: "ACID Guaranteed" }
+      { label: "Approval cycle", value: "< 24 hours" },
+      { label: "Concurrency", value: "ACID isolated" }
     ],
     architecture: {
-      workflow: "State-machine driven workflow engine navigating requests through team leads, department heads, and HR admins.",
-      database: "PostgreSQL with strict transactional isolation levels preventing double-booking of annual leave quotas."
+      workflow: "State-machine transitions route requests sequentially through team leads, department heads, and HR.",
+      database: "PostgreSQL transactions lock entitlement rows to prevent overlapping balance deductions."
     },
     keyHighlights: [
-      "Automated calendar integration providing real-time departmental coverage visualization.",
-      "Role-based permission matrices guaranteeing privacy between organizational tiers."
-    ]
-  },
-  {
-    id: "portfolio-3d",
-    title: "Cybernetic 3D Portfolio",
-    subtitle: "WebGL Three.js Developer Portfolio & Live Telemetry",
-    category: "Creative Technology",
-    featured: false,
-    github: "https://github.com/Rish1369/portfolio",
-    badge: "Three.js & WebGL",
-    year: "2026",
-    summary: "Futuristic dark cybernetic portfolio website powered by Three.js procedural geometries, Web Audio synthesis, and dynamic GitHub API data ingestion.",
-    tech: ["Three.js", "WebGL", "Vite", "GSAP", "Web Audio API", "Vanilla JS"],
-    metrics: [
-      { label: "FPS Target", value: "Solid 60 FPS" },
-      { label: "Bundle Optim", value: "Code-Split Vendor" }
-    ],
-    architecture: {
-      three: "SceneManager orchestrating custom Icosahedron neural lattice, procedural quantum particle matrix, and cyber wireframes.",
-      audio: "Synthesizer engine built on Web Audio API oscillator nodes for non-intrusive futuristic auditory feedback.",
-      telemetry: "Live GitHub API synchronization with automated localStorage caching to ensure high availability."
-    },
-    keyHighlights: [
-      "Custom magnetic cursor with hover state anticipation and dynamic contextual tags.",
-      "Optimized WebGL rendering loop automatically throttled via IntersectionObserver to conserve battery."
+      "Transactional balance updates prevent concurrent leave quota overdraws.",
+      "Role-scoped JWT endpoints separate employee, manager, and HR views."
     ]
   }
 ];

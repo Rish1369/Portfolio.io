@@ -3,6 +3,7 @@ import { projectsData } from '../data/projectsData.js';
 export class ProjectModal {
   constructor() {
     this.modalEl = document.querySelector('.project-modal');
+    this.drawerEl = document.querySelector('.project-modal__drawer');
     this.backdropEl = document.querySelector('.project-modal__backdrop');
     this.contentEl = document.querySelector('.project-modal__content');
     this.closeBtn = document.querySelector('.project-modal__close');
@@ -20,7 +21,6 @@ export class ProjectModal {
         return;
       }
 
-      // Focus trap inside modal
       if (e.key === 'Tab') {
         const focusableElements = this.modalEl.querySelectorAll(
           'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
@@ -52,7 +52,6 @@ export class ProjectModal {
     }
     window.addEventListener('keydown', this.handleKeyDown);
 
-    // Delegate clicks for project inspection
     this.handleClick = (e) => {
       const trigger = e.target.closest('[data-project-id]');
       if (trigger) {
@@ -67,6 +66,10 @@ export class ProjectModal {
     return this.modalEl && this.modalEl.classList.contains('is-open');
   }
 
+  formatStageLabel(key) {
+    return key.charAt(0).toUpperCase() + key.slice(1);
+  }
+
   open(projectId) {
     const project = projectsData.find((p) => p.id === projectId);
     if (!project || !this.modalEl || !this.contentEl) return;
@@ -76,72 +79,66 @@ export class ProjectModal {
     this.contentEl.innerHTML = `
       <div class="modal-body" role="document">
         <div class="modal-header">
-          <div class="modal-badge-row">
-            <span class="badge badge--cyan">${project.category}</span>
-            <span class="badge badge--purple">${project.badge}</span>
-            <span class="modal-year">${project.year}</span>
+          <div class="modal-meta">
+            <span>${project.category}</span>
+            <span>${project.badge}</span>
+            <span>${project.year}</span>
           </div>
           <h2 class="modal-title">${project.title}</h2>
           <p class="modal-subtitle">${project.subtitle}</p>
         </div>
 
-        <!-- Metrics Row -->
         <div class="modal-metrics-grid">
-          ${project.metrics.map((m) => `
+          ${project.metrics
+            .map(
+              (m) => `
             <div class="modal-metric-card">
               <span class="modal-metric-val">${m.value}</span>
               <span class="modal-metric-lbl">${m.label}</span>
             </div>
-          `).join('')}
+          `
+            )
+            .join('')}
         </div>
 
-        <!-- Project Overview -->
         <div class="modal-section">
-          <h3 class="modal-sec-title">Architectural Overview</h3>
+          <h3 class="modal-sec-title">Summary</h3>
           <p class="modal-desc">${project.summary}</p>
         </div>
 
-        <!-- Technical Pipeline Breakdown -->
         <div class="modal-section">
-          <h3 class="modal-sec-title">System Architecture Pipeline</h3>
-          <div class="modal-arch-grid">
-            ${Object.entries(project.architecture).map(([key, val]) => `
+          <h3 class="modal-sec-title">Pipeline stages</h3>
+          <dl class="modal-arch-list">
+            ${Object.entries(project.architecture)
+              .map(
+                ([key, val]) => `
               <div class="modal-arch-step">
-                <span class="modal-arch-key">${key.toUpperCase()}</span>
-                <p class="modal-arch-val">${val}</p>
+                <dt class="modal-arch-key">${this.formatStageLabel(key)}</dt>
+                <dd class="modal-arch-val">${val}</dd>
               </div>
-            `).join('')}
-          </div>
+            `
+              )
+              .join('')}
+          </dl>
         </div>
 
-        <!-- Key Engineering Highlights -->
         <div class="modal-section">
-          <h3 class="modal-sec-title">Key Engineering Highlights</h3>
+          <h3 class="modal-sec-title">Verification notes</h3>
           <ul class="modal-highlights-list">
-            ${project.keyHighlights.map((h) => `
-              <li>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>${h}</span>
-              </li>
-            `).join('')}
+            ${project.keyHighlights.map((h) => `<li>${h}</li>`).join('')}
           </ul>
         </div>
 
-        <!-- Tech Stack -->
         <div class="modal-section">
-          <h3 class="modal-sec-title">Technology Stack</h3>
-          <div class="modal-tags">
+          <h3 class="modal-sec-title">Stack</h3>
+          <div class="tag-row modal-tags">
             ${project.tech.map((t) => `<span class="tech-tag">${t}</span>`).join('')}
           </div>
         </div>
 
-        <!-- Actions -->
         <div class="modal-actions">
-          <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-cursor-label="View Code">
-            <span>Explore on GitHub</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-          </a>
-          <button class="btn btn--outline modal-close-action" data-cursor-label="Dismiss">Close Specification</button>
+          <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="key key--primary">View source on GitHub</a>
+          <button type="button" class="key key--graphite modal-close-action">Close</button>
         </div>
       </div>
     `;
@@ -153,9 +150,11 @@ export class ProjectModal {
 
     this.modalEl.classList.add('is-open');
     this.modalEl.setAttribute('aria-hidden', 'false');
+    if (this.drawerEl) {
+      this.drawerEl.scrollTop = 0;
+    }
     document.body.style.overflow = 'hidden';
 
-    // Focus close button for accessibility
     setTimeout(() => {
       if (this.closeBtn) this.closeBtn.focus();
     }, 50);
@@ -167,7 +166,6 @@ export class ProjectModal {
     this.modalEl.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
 
-    // Restore previous focus
     if (this.previousFocusElement && typeof this.previousFocusElement.focus === 'function') {
       this.previousFocusElement.focus();
     }

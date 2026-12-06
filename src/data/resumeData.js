@@ -1,139 +1,125 @@
 export const resumeData = {
   personal: {
     name: "Rishabh Kumar",
-    role: "Backend Systems & AI Engineer",
-    tagline: "Engineering resilient distributed backend systems, high-throughput data pipelines, and LLM reasoning agents.",
+    role: "Backend and AI systems engineer",
+    tagline: "Designs multi-cloud telemetry pipelines, batch validation engines, and retrieval agents in Python and SQL.",
     email: "rishabhrai5649@gmail.com",
     phone: "+91-7237007512",
     location: "Pune, India",
     timezone: "IST (UTC+5:30)",
-    status: "Available for Summer / Fall 2026 Roles",
+    status: "Available for Summer and Fall 2026 backend and AI systems roles",
     github: "https://github.com/Rish1369",
     githubUsername: "rish1369",
     linkedin: "https://linkedin.com/in/rishabh-kumar-872950290",
     leetcode: "https://leetcode.com/rishabhrai5649",
     avatar: "/avatar.jpg"
   },
-  
+
   education: {
-    institution: "Army Institute of Technology",
+    institution: "Army Institute of Technology, Pune",
     location: "Pune, India",
-    degree: "Bachelor of Engineering in Information Technology",
+    degree: "B.E. in Information Technology",
     gpa: "9.1 / 10.0",
-    period: "2023 – 2027",
+    period: "2023 to 2027",
     highlights: [
-      "Top percentile academic performance (GPA 9.1/10)",
-      "Web Development Lead at Google Developer Student Clubs (GDSC)",
-      "Rank 1 GDSC Enliven Hackathon & Rank 3 PICT Web Weaver"
+      "GPA 9.1 / 10.0 across Networks, DBMS, Operating Systems, and Theory of Computation",
+      "Web Development Lead, Google Developer Student Clubs (2024 to 2026)",
+      "Rank 1 at GDSC Enliven Hackathon and Rank 3 at PICT Web Weaver"
     ]
   },
-
-  metrics: [
-    { label: "DSA Problems Solved", value: "500+", detail: "LeetCode & Codeforces rating track" },
-    { label: "Academic GPA", value: "9.1", detail: "Army Institute of Technology, Pune" },
-    { label: "Test Coverage Added", value: "2.5K+", detail: "Lines of enterprise tests at Solytics" },
-    { label: "Logging Overhead Reduced", value: "20%", detail: "~400 MB/mo saved at AllianceBernstein" },
-    { label: "Public Repositories", value: "27+", detail: "Open-source & production backends" }
-  ],
 
   experience: [
     {
       company: "Solytics Partners",
       role: "Backend Development Intern",
-      period: "Aug 2026 – Present",
+      period: "Aug 2026 to Present",
       type: "Internship",
       location: "Pune, India",
-      description: "Spearheaded LLM log ingestion connectors and telemetry governance for Nimbus Uno, a bank-grade GenAI observability and risk management platform.",
+      description: "Built multi-cloud LLM log ingestion connectors and telemetry masking pipelines for the Nimbus Uno observability platform.",
       techStack: ["Python", "FastAPI", "Django", "Celery", "Redis", "ClickHouse", "Elasticsearch", "AWS Bedrock", "Azure AI Foundry", "LangSmith", "OpenTelemetry"],
       highlights: [
-        "<strong>Multi-Cloud LLM Connectors:</strong> Engineered production Python connectors for AWS Bedrock, Azure AI Foundry, and LangSmith, expanding supported cloud providers from 1 to 4 for enterprise client onboarding.",
-        "<strong>Telemetry Normalizer & Masking:</strong> Architected an OpenTelemetry pipeline standardizing heterogeneous provider logs with automated PII redaction and real-time RBAC prompt masking in ClickHouse and Elasticsearch (backed by 2,500+ lines of tests).",
-        "<strong>Async Task Orchestration:</strong> Constructed a multi-worker Celery and Redis sync pipeline featuring real-time health pre-checks and duplicate-free backfill, eliminating sync failures across tens of thousands of runs."
+        "Built Python connectors for AWS Bedrock, Azure AI Foundry, and LangSmith, expanding supported cloud providers from 1 to 4.",
+        "Standardized heterogeneous logs into OpenTelemetry spans with PII redaction and query-time RBAC prompt masking across ClickHouse and Elasticsearch, verified with 2,500+ lines of unit and integration tests.",
+        "Implemented Celery and Redis sync pipelines with health pre-checks and idempotent backfill across tens of thousands of runs."
       ]
     },
     {
       company: "AllianceBernstein",
       role: "Software Engineering Intern",
-      period: "Jun 2026 – Aug 2026",
+      period: "Jun 2026 to Aug 2026",
       type: "Internship",
       location: "Pune, India",
-      description: "Developed declarative validation engines for mission-critical enterprise batch scheduling (Control-M) and automated database auditing.",
-      techStack: ["Python", "Control-M", "T-SQL", "Microsoft SQL Server", "Enterprise Batch Architecture", "RBAC"],
+      description: "Replaced hardcoded batch validation checks and manual database permission lookups for enterprise Control-M workflows.",
+      techStack: ["Python", "Control-M", "T-SQL", "Microsoft SQL Server", "RBAC"],
       highlights: [
-        "<strong>Declarative Validation Engine:</strong> Architected a rules-driven framework for Control-M metadata, rolling out 25+ automated validation constraints that preempted runtime Quantitative Resource conflicts.",
-        "<strong>Database Storage Profiling:</strong> Profiled and optimized legacy SQL stored procedures, reducing recurring batch logging overhead by 20% (~400 MB/month) with zero telemetry loss.",
-        "<strong>Automated Permissions Auditing:</strong> Built SQL Server audit procedures for Role-Based Access Control, replacing slow manual GUI lookups with instant multi-role permission inspection."
+        "Built a declarative validation engine over Control-M job metadata with 25+ automated rules, catching Quantitative Resource conflicts before runtime.",
+        "Profiled SQL Server stored procedures and gated verbose debug writes, reducing recurring database log volume by 20% (~400 MB/month) with no telemetry loss.",
+        "Automated multi-role RBAC permission audits in T-SQL, replacing manual GUI inspection."
       ]
     },
     {
-      company: "Google Developer Student Clubs (GDSC)",
+      company: "Google Developer Student Clubs",
       role: "Web Development Lead",
-      period: "2024 – 2026",
+      period: "2024 to 2026",
       type: "Leadership",
       location: "AIT Pune",
-      description: "Led frontend and backend engineering initiatives across chapter flagship projects, mentored 100+ junior developers, and organized campus hackathons.",
+      description: "Maintained chapter web infrastructure, ran technical workshops, and managed code review workflows for student engineering teams.",
       techStack: ["React", "TypeScript", "Node.js", "Python", "FastAPI", "PostgreSQL", "Docker"],
       highlights: [
-        "<strong>High-Concurrency Event Portals:</strong> Architected chapter portals supporting 1,500+ concurrent participant registrations with zero downtime.",
-        "<strong>Technical Mentorship & Workshops:</strong> Mentored 100+ junior developers on API architecture, Docker containerization, and Three.js creative development.",
-        "<strong>Engineering Best Practices:</strong> Established code review standards, CI/CD automated checks, and Git branching workflows across hackathon development squads."
+        "Built and operated event registration portals supporting 1,500+ concurrent users during campus hackathons.",
+        "Mentored 100+ junior developers on REST API design, Docker containerization, and Git branching workflows.",
+        "Introduced automated CI checks and pull request templates across chapter repositories."
       ]
     }
   ],
 
-  skills: {
-    ai_ml: [
-      { name: "Vector Search & FAISS", level: 92, focus: "On-disk vector indexing, cosine similarity, embeddings" },
-      { name: "RAG & LLM Agents", level: 90, focus: "LangChain, ReAct loop, AST syntax chunking, context windows" },
-      { name: "HuggingFace & Groq", level: 86, focus: "Sentence Transformers, local MiniLM, Llama 3 inference" },
-      { name: "LLM Observability", level: 88, focus: "OpenTelemetry, AWS Bedrock, Azure AI Foundry, LangSmith" },
-      { name: "LLM Evaluation", level: 82, focus: "SummaC consistency, faithfulness benchmarking, ground truth scoring" }
-    ],
-    backend: [
-      { name: "Python / FastAPI", level: 95, focus: "High-concurrency async APIs, Pydantic v2, dependency injection" },
-      { name: "Django & Celery", level: 90, focus: "Asynchronous task queues, Redis brokers, signals, multi-workers" },
-      { name: "Distributed Systems", level: 85, focus: "Idempotency keys, HMAC signatures, batch scheduling, fault recovery" },
-      { name: "Security & RBAC", level: 88, focus: "Fine-grained permission masking, PII stripping, token redaction" },
-      { name: "Microservices & Docker", level: 86, focus: "Containerization, compose networking, health checks, CI/CD" }
-    ],
-    data: [
-      { name: "PostgreSQL & ClickHouse", level: 92, focus: "Relational modeling, columnar storage, high-throughput log ingestion" },
-      { name: "Elasticsearch", level: 84, focus: "Full-text indexing, multi-column search, structured JSON querying" },
-      { name: "Redis & In-Memory Queues", level: 90, focus: "Distributed caching, pub/sub, rate limiting, atomic counters" },
-      { name: "SQL & Query Optimization", level: 90, focus: "Execution plan profiling, index optimization, stored procedures" }
-    ],
-    core: [
-      { name: "Data Structures & Algorithms", level: 94, focus: "500+ problems solved on LeetCode & Codeforces" },
-      { name: "Three.js & WebGL", level: 85, focus: "Custom shaders, geometry buffers, procedural matrix animation" },
-      { name: "TypeScript & Modern JS", level: 88, focus: "Async/await, ES modules, DOM manipulation, custom event engines" },
-      { name: "Git & Linux Systems", level: 92, focus: "Advanced branching, shell automation, performance profiling" }
-    ]
-  },
+  skillGroups: [
+    {
+      domain: "Backend and Distributed Systems",
+      summary: "Async HTTP services, worker queues, idempotent webhook ingestion, and container orchestration.",
+      tools: ["Python", "FastAPI", "Django", "Celery", "Redis", "Docker", "Node.js", "Express"]
+    },
+    {
+      domain: "AI and LLM Systems",
+      summary: "OpenTelemetry trace normalization, AST-chunked retrieval, local embeddings, and RBAC prompt masking.",
+      tools: ["OpenTelemetry", "FAISS", "LangChain", "HuggingFace", "Groq", "AWS Bedrock", "Azure AI Foundry", "LangSmith"]
+    },
+    {
+      domain: "Data and Storage",
+      summary: "Columnar telemetry ingestion, transactional relational schemas, T-SQL profiling, and full-text search.",
+      tools: ["ClickHouse", "PostgreSQL", "Microsoft SQL Server", "T-SQL", "Elasticsearch"]
+    },
+    {
+      domain: "Languages and Core",
+      summary: "Application backends, type-safe frontends, batch tooling, and Linux shell automation.",
+      tools: ["Python", "TypeScript", "JavaScript", "Java", "SQL", "Git", "Linux"]
+    }
+  ],
 
   achievements: [
     {
-      title: "Rank 1 — GDSC Enliven Hackathon",
+      title: "B.E. in Information Technology",
+      organization: "Army Institute of Technology, Pune",
+      period: "2023 to 2027",
+      detail: "GPA 9.1 / 10.0 across Computer Networks, Database Management Systems, Operating Systems, and Theory of Computation."
+    },
+    {
+      title: "Rank 1, GDSC Enliven Hackathon",
       organization: "Google Developer Student Clubs",
-      project: "Shield AI / SHEield",
-      description: "Won 1st place among dozens of teams for developing an AI acoustic distress detection system with automated Twilio emergency multi-channel dispatch."
+      period: "2025",
+      detail: "Built SHEield, combining Web Audio distress frequency detection with Twilio multi-channel SOS dispatch under 3 seconds."
     },
     {
-      title: "Rank 3 — PICT Web Weaver",
+      title: "Rank 3, PICT Web Weaver",
       organization: "Pune Institute of Computer Technology",
-      project: "QR/NFC Emergency Protocol",
-      description: "Awarded 3rd place for rapid-deployment emergency medical assistance infrastructure utilizing dynamic QR tags and low-latency geolocation."
+      period: "2025",
+      detail: "Built a dynamic QR and NFC emergency medical access prototype with geolocation lookup."
     },
     {
-      title: "500+ Algorithmic Challenges Solved",
-      organization: "LeetCode & Codeforces",
-      project: "Competitive Programming",
-      description: "Consistent problem solver focused on advanced graph algorithms, dynamic programming, binary search variations, and distributed state machines."
-    },
-    {
-      title: "Top 5% Academic Standing (GPA 9.1)",
-      organization: "Army Institute of Technology",
-      project: "Department of IT",
-      description: "Maintained exceptional academic performance across Computer Networks, Database Management Systems, Distributed Operating Systems, and Theory of Computation."
+      title: "500+ Algorithmic Problems",
+      organization: "LeetCode and Codeforces",
+      period: "Ongoing",
+      detail: "Practice focused on graph traversal, dynamic programming, binary search, and state-machine problems."
     }
   ]
 };

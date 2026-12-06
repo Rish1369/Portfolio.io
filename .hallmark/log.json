@@ -1,0 +1,62 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Observability Control Plane",
+  "theme": "custom",
+  "axes": "dark/grotesk-sans/cool",
+  "hero": "live telemetry mesh beside positioning and node micro-HUD",
+  "nav": "sticky control bar with Cmd+K",
+  "footer": "system colophon",
+  "imagery": "interactive WebGL telemetry canvas with SVG fallback",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "Hanging|Asymmetric spans|Hairline|Solid|None|Fade-up stagger",
+  "sections": [
+   "Hero",
+   "OpenTelemetry trace waterfall",
+   "Systems built",
+   "Production stack cross-filter",
+   "Public repositories",
+   "Education and competition record",
+   "Direct contact",
+   "Footer"
+  ],
+  "signature": "4-node instanced telemetry mesh paired with OpenTelemetry waterfall and live project micro-simulations",
+  "waived": [],
+  "prompt": "Observability Deck systems-engineering developer portfolio",
+  "date": "2026-12-06"
+ },
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Index-First",
+  "theme": "cobalt",
+  "axes": "light/grotesk-sans/cool",
+  "hero": "Banner",
+  "nav": "three-part",
+  "footer": "statement",
+  "imagery": "none",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "Hanging|Two-column asymmetric|Hairline|Solid|None|Fade-up stagger",
+  "sections": [
+   "Hero",
+   "Systems built",
+   "Internships and chapter engineering",
+   "Production stack by layer",
+   "Education and competition record",
+   "Public repositories",
+   "Direct contact",
+   "Footer"
+  ],
+  "signature": "Cobalt cut-corner ledger paired with structured Problem-Architecture-Result index rows",
+  "waived": [
+   "64"
+  ],
+  "prompt": "Backend and AI systems engineer portfolio",
+  "date": "2026-12-06"
+ }
+]
