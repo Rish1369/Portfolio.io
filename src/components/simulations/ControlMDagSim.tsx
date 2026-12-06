@@ -33,22 +33,19 @@ export const ControlMDagSim: React.FC = () => {
   };
 
   return (
-    <div className="rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-4">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-medium text-[var(--color-ink-2)]">
-          Control-M 4-Node DAG Validator
-        </span>
-        <button
-          type="button"
-          onClick={runValidator}
-          className="inline-flex min-h-[34px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 font-mono text-xs text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-        >
-          <Play className="h-3.5 w-3.5" aria-hidden="true" />
+    <div className="ribbon-card p-5">
+      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div className="text-sm font-medium text-[var(--color-ink)]">Control-M rule validator</div>
+          <div className="text-xs text-[var(--color-muted)]">4-node dependency graph (pool cap QR_DB = 10)</div>
+        </div>
+        <button type="button" onClick={runValidator} className="ribbon-pill ribbon-pill--sm">
+          <Play className="h-3 w-3 fill-current text-[var(--color-accent)]" aria-hidden="true" />
           <span>{phase === 'idle' ? 'Validate' : 'Re-run validator'}</span>
         </button>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="ribbon-well grid grid-cols-2 gap-2.5 p-3 sm:grid-cols-4">
         {DAG_NODES.map((node) => {
           const isAmber = phase === 'conflict' && node.conflictNode;
           const isEmerald = phase === 'resolved';
@@ -58,10 +55,10 @@ export const ControlMDagSim: React.FC = () => {
               key={node.id}
               className={`rounded-[var(--radius-sm)] border p-2.5 font-mono text-xs transition-colors ${
                 isAmber
-                  ? 'border-[var(--color-warning)] bg-[var(--color-warning-wash)] text-[var(--color-warning)]'
+                  ? 'border-[var(--color-accent)] bg-[var(--color-accent-wash)] text-[var(--color-accent)]'
                   : isEmerald
                     ? 'border-[var(--color-healthy-border)] bg-[var(--color-healthy-wash)] text-[var(--color-healthy)]'
-                    : 'border-[var(--color-rule)] bg-[var(--color-paper)] text-[var(--color-ink-2)]'
+                    : 'border-[var(--color-rule)] bg-[var(--color-paper-2)] text-[var(--color-ink-2)]'
               }`}
             >
               <div className="truncate font-medium">{node.id}</div>
@@ -76,13 +73,13 @@ export const ControlMDagSim: React.FC = () => {
       <div className="mt-3 flex min-h-[24px] items-center gap-2 font-mono text-xs">
         {phase === 'idle' && (
           <span className="text-[var(--color-muted)]">
-            Pool cap QR_DB = 10 slots. Click Validate to check batch graph.
+            Run validator to check Quantitative Resource conflicts before deployment.
           </span>
         )}
         {phase === 'conflict' && (
           <>
-            <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[var(--color-warning)]" aria-hidden="true" />
-            <span className="text-[var(--color-warning)]">
+            <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
+            <span className="text-[var(--color-accent)]">
               QR_DB conflict detected (12/10 slots on SETTLE_TX). Re-scheduling window...
             </span>
           </>

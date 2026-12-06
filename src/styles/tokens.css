@@ -1,58 +1,71 @@
-/* Hallmark · shape: Observability Control Plane · genre: modern-minimal · theme: custom · idea: "Interactive distributed systems control plane with persistent R3F telemetry mesh, OpenTelemetry trace waterfall, and live project micro-simulations" · vibe: "obsidian telemetry precision with linear restraint" · redesign: full
- * hero: live telemetry mesh beside positioning and node micro-HUD · nav: sticky control bar with Cmd+K · footer: system colophon · imagery: interactive WebGL telemetry canvas with SVG fallback · signature: 4-node instanced telemetry mesh paired with OpenTelemetry waterfall and live system micro-simulations
- * axes: dark/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, kept animations strictly functional (instanced packets, simulation transitions, reduced-motion fallback) */
+/* Hallmark · shape: Structured Bento + Editorial Grid · genre: atmospheric · theme: Ribbon (by request) · ribbon: two-in-the-morning · draw: 4ce912 · redesign: full
+ * hero: Stage (clear engineering positioning beside structured At-a-Glance credentials card) · nav: sticky top bar with Cmd+K · footer: clean colophon · imagery: calm nocturnal ambient backdrop · signature: structured Ribbon dark-slate cards with warm amber primary actions
+ * axes: dark/grotesk-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: H, replaced confusing fader levers and colliding 3D shapes with clear 2-column hierarchy and scannable cards */
 :root {
   color-scheme: dark;
 
-  /* Observability Deck palette */
-  --color-paper: #07090e;
-  --color-paper-2: #0b0f19;
-  --color-surface: rgba(15, 23, 42, 0.6);
-  --color-surface-solid: oklch(20.8% 0.042 265.7);
-  --color-surface-elevated: rgba(15, 23, 42, 0.86);
-  --color-surface-hover: rgba(30, 41, 59, 0.58);
-  --color-overlay: rgba(7, 9, 14, 0.78);
+  /* Ribbon — two-in-the-morning refined palette */
+  --color-paper: oklch(13.2% 0.022 258);
+  --color-paper-2: oklch(16.6% 0.023 258);
+  --color-paper-3: oklch(19.8% 0.024 258);
+  --color-recess: oklch(11.2% 0.02 258);
+  --color-surface: oklch(16.2% 0.022 258);
+  --color-surface-solid: oklch(15.8% 0.022 258);
+  --color-surface-elevated: oklch(14.2% 0.022 258 / 0.88);
+  --color-surface-hover: oklch(19.2% 0.024 258);
+  --color-overlay: oklch(9% 0.018 258 / 0.82);
 
-  --color-rule: oklch(27.9% 0.041 260.0);
-  --color-rule-2: #334155;
-  --color-grid-dot: rgba(148, 163, 184, 0.14);
+  --color-rule: oklch(26.5% 0.022 258);
+  --color-rule-2: oklch(34.5% 0.023 258);
 
-  --color-ink: #f1f5f9;
-  --color-ink-2: #cbd5e1;
-  --color-muted: #94a3b8;
+  --color-ink: oklch(95% 0.01 85);
+  --color-ink-2: oklch(84% 0.012 255);
+  --color-muted: oklch(68% 0.018 255);
 
-  --color-accent: #38bdf8;
-  --color-accent-deep: #0ea5e9;
-  --color-accent-wash: rgba(56, 189, 248, 0.12);
-  --color-accent-border: rgba(56, 189, 248, 0.38);
-  --color-accent-ink: #07090e;
-  --color-focus: #38bdf8;
+  /* Warm amber primary accent (Ribbon two-in-the-morning) */
+  --color-accent: oklch(82% 0.095 68);
+  --color-accent-deep: oklch(76% 0.105 68);
+  --color-accent-soft: oklch(26% 0.04 68);
+  --color-accent-wash: oklch(82% 0.095 68 / 0.13);
+  --color-accent-border: oklch(82% 0.095 68 / 0.38);
+  --color-accent-ink: oklch(19% 0.03 62);
+  --color-focus: oklch(82% 0.095 68);
 
-  --color-healthy: #10b981;
-  --color-healthy-wash: rgba(16, 185, 129, 0.14);
-  --color-healthy-border: rgba(16, 185, 129, 0.36);
+  /* Status tokens */
+  --color-healthy: oklch(75% 0.11 162);
+  --color-healthy-wash: oklch(75% 0.11 162 / 0.13);
+  --color-healthy-border: oklch(75% 0.11 162 / 0.36);
 
-  --color-warning: #f59e0b;
-  --color-warning-wash: rgba(245, 158, 11, 0.15);
-  --color-warning-border: rgba(245, 158, 11, 0.4);
+  --color-warning: oklch(82% 0.095 68);
+  --color-warning-wash: oklch(82% 0.095 68 / 0.15);
+  --color-warning-border: oklch(82% 0.095 68 / 0.42);
 
-  --color-error: #fb7185;
-  --color-error-wash: rgba(251, 113, 133, 0.14);
+  /* Subtle top lighting & shadows */
+  --metal-hi: oklch(44% 0.012 255);
+  --metal-lo: oklch(25% 0.014 255);
+  --edge-light: inset 0 1px 0 oklch(100% 0 0 / 0.07);
+  --edge-light-accent: inset 0 1px 0 oklch(100% 0 0 / 0.4);
+  --shadow-part: 0 1px 2px oklch(0% 0 0 / 0.4);
+  --shadow-recess: inset 0 1px 3px oklch(0% 0 0 / 0.45);
+
+  /* Calm atmospheric top glow */
+  --bloom-sky: oklch(23% 0.035 250 / 0.42);
+  --bloom-horizon: oklch(82% 0.095 68 / 0.05);
 
   /* Typography */
-  --font-display: "Geist", "Inter", system-ui, -apple-system, sans-serif;
-  --font-body: "Geist", "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --text-xs: 0.75rem;
+  --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.125rem;
-  --text-xl: 1.375rem;
+  --text-xl: 1.35rem;
   --text-2xl: 1.75rem;
-  --text-section: clamp(1.875rem, 2.5vw + 0.75rem, 2.75rem);
-  --text-display: clamp(2.25rem, 3.6vw + 0.85rem, 3.75rem);
+  --text-section: clamp(2rem, 2.8vw + 0.75rem, 3rem);
+  --text-display: clamp(2.75rem, 4.5vw + 0.75rem, 4.5rem);
 
   --tracking-display: -0.03em;
 
@@ -67,17 +80,21 @@
   --space-2xl: 64px;
   --space-3xl: 96px;
 
-  --container: 1120px;
+  --container: 1340px;
   --gutter: 24px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-part: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-micro: 120ms;
-  --dur-short: 200ms;
-  --dur-long: 360ms;
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 140ms;
+  --dur-short: 220ms;
+  --dur-long: 400ms;
 
   /* Z-index ladder */
   --z-canvas: 0;

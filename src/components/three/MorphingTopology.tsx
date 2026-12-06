@@ -5,9 +5,9 @@ import { projectsData } from '../../data/projectsData.ts';
 import { useObservability } from '../../context/ObservabilityContext';
 
 const TONE_COLOR: Record<'cyan' | 'emerald' | 'amber', string> = {
-  cyan: '#38bdf8',
-  emerald: '#10b981',
-  amber: '#f59e0b'
+  cyan: '#8294b4',
+  emerald: '#80bfa5',
+  amber: '#e5b978'
 };
 
 export const MorphingTopology: React.FC = () => {
@@ -29,27 +29,27 @@ export const MorphingTopology: React.FC = () => {
     const dt = Math.min(delta, 0.05);
 
     if (gridRef.current) {
-      const targetGridY = activeSection === 'experience' ? -2.2 : -3.8;
-      gridRef.current.position.y = THREE.MathUtils.damp(gridRef.current.position.y, targetGridY, 2.5, dt);
+      const targetGridY = activeSection === 'experience' ? -2.35 : -4.2;
+      gridRef.current.position.y = THREE.MathUtils.damp(gridRef.current.position.y, targetGridY, 2.2, dt);
       const gridMat = gridRef.current.material as THREE.Material;
-      const wantOpacity = activeSection === 'experience' ? 0.42 : wireframeMode ? 0.3 : 0.12;
+      const wantOpacity = activeSection === 'experience' ? 0.28 : wireframeMode ? 0.22 : 0.06;
       gridMat.transparent = true;
-      gridMat.opacity = THREE.MathUtils.damp(gridMat.opacity, wantOpacity, 3, dt);
+      gridMat.opacity = THREE.MathUtils.damp(gridMat.opacity, wantOpacity, 2.5, dt);
     }
 
     if (topoRef.current && matRef.current) {
       const isProjects = activeSection === 'projects';
-      const targetScale = isProjects ? 1.55 : wireframeMode ? 1.1 : 0.65;
-      topoRef.current.scale.x = THREE.MathUtils.damp(topoRef.current.scale.x, targetScale, 2.8, dt);
-      topoRef.current.scale.y = THREE.MathUtils.damp(topoRef.current.scale.y, targetScale, 2.8, dt);
-      topoRef.current.scale.z = THREE.MathUtils.damp(topoRef.current.scale.z, targetScale, 2.8, dt);
+      const targetScale = isProjects ? 1.4 : wireframeMode ? 1.05 : 0.6;
+      topoRef.current.scale.x = THREE.MathUtils.damp(topoRef.current.scale.x, targetScale, 2.2, dt);
+      topoRef.current.scale.y = THREE.MathUtils.damp(topoRef.current.scale.y, targetScale, 2.2, dt);
+      topoRef.current.scale.z = THREE.MathUtils.damp(topoRef.current.scale.z, targetScale, 2.2, dt);
 
-      topoRef.current.rotation.y += dt * (isProjects ? 0.24 : 0.08);
-      topoRef.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.25) * 0.18;
+      topoRef.current.rotation.y += dt * (isProjects ? 0.12 : 0.05);
+      topoRef.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.18) * 0.12;
 
-      matRef.current.color.lerp(targetColor, dt * 4);
-      const wantTopoOpacity = isProjects ? 0.28 : wireframeMode ? 0.22 : 0.05;
-      matRef.current.opacity = THREE.MathUtils.damp(matRef.current.opacity, wantTopoOpacity, 3, dt);
+      matRef.current.color.lerp(targetColor, dt * 3);
+      const wantTopoOpacity = isProjects ? 0.22 : wireframeMode ? 0.18 : 0.04;
+      matRef.current.opacity = THREE.MathUtils.damp(matRef.current.opacity, wantTopoOpacity, 2.5, dt);
     }
   });
 
@@ -57,21 +57,19 @@ export const MorphingTopology: React.FC = () => {
 
   return (
     <group>
-      {/* Dimmed technical wireframe grid for Experience section */}
-      <gridHelper ref={gridRef} args={[28, 28, '#1e293b', '#1e293b']} position={[0, -3.2, -1]} />
+      <gridHelper ref={gridRef} args={[28, 28, '#283246', '#212a3c']} position={[0, -3.5, -1]} />
 
-      {/* Domain-reactive morphing topology behind Projects */}
-      <mesh ref={topoRef} position={[2.6, 0.1, -2.4]}>
+      <mesh ref={topoRef} position={[2.6, 0.1, -2.5]}>
         {geometryKey === 'dag' ? (
-          <dodecahedronGeometry args={[1.35, 0]} />
+          <dodecahedronGeometry args={[1.3, 0]} />
         ) : geometryKey === 'hash-ring' ? (
-          <torusGeometry args={[1.3, 0.34, 12, 32]} />
+          <torusGeometry args={[1.25, 0.3, 12, 32]} />
         ) : geometryKey === 'ast-cluster' ? (
-          <octahedronGeometry args={[1.45, 1]} />
+          <octahedronGeometry args={[1.4, 1]} />
         ) : (
-          <icosahedronGeometry args={[1.4, 1]} />
+          <icosahedronGeometry args={[1.35, 1]} />
         )}
-        <meshBasicMaterial ref={matRef} color="#38bdf8" wireframe transparent opacity={0.1} />
+        <meshBasicMaterial ref={matRef} color="#e5b978" wireframe transparent opacity={0.08} />
       </mesh>
     </group>
   );

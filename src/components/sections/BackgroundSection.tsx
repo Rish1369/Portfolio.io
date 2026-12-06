@@ -1,34 +1,34 @@
 import React from 'react';
+import { Award } from 'lucide-react';
 import { resumeData } from '../../data/resumeData.ts';
 
 export const BackgroundSection: React.FC = () => {
   return (
-    <section id="record" className="relative z-[var(--z-base)] border-t border-[var(--color-rule)] py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-[var(--container)] px-5 sm:px-6">
+    <section id="record" className="relative z-[var(--z-base)] border-t border-[var(--color-rule)] py-24 lg:py-28">
+      <div className="mx-auto w-full max-w-[var(--container)] px-5 sm:px-8">
         <div className="mb-10">
-          <h2 className="text-[length:var(--text-section)] leading-tight text-[var(--color-ink)]">
-            Education and competition record
+          <h2 className="text-[length:var(--text-section)] text-[var(--color-ink)]">
+            Education and achievements
           </h2>
-          <p className="mt-2 max-w-[58ch] text-base text-[var(--color-muted)]">
-            Coursework standing, hackathon placements, and algorithmic problem solving.
+          <p className="mt-2.5 max-w-[54ch] text-base text-[var(--color-muted)]">
+            Academic standing, hackathon placements, and competitive programming track record.
           </p>
         </div>
 
-        <div className="deck-surface divide-y divide-[var(--color-rule)] rounded-[var(--radius-lg)]">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {resumeData.achievements.map((item) => (
-            <div
-              key={item.title}
-              className="grid grid-cols-1 gap-2 p-5 sm:p-6 lg:grid-cols-12 lg:gap-8"
-            >
-              <div className="lg:col-span-4">
-                <div className="text-sm font-medium text-[var(--color-ink)]">{item.organization}</div>
-                <div className="mt-0.5 font-mono text-xs text-[var(--color-muted)]">{item.period}</div>
+            <article key={item.title} className="ribbon-card p-6">
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-accent)]">
+                  <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{item.organization}</span>
+                </span>
+                <span className="font-mono text-xs text-[var(--color-muted)]">{item.period}</span>
               </div>
-              <div className="lg:col-span-8">
-                <h3 className="text-base font-semibold text-[var(--color-ink)]">{item.title}</h3>
-                <p className="mt-1 text-sm text-[var(--color-ink-2)]">{item.detail}</p>
-              </div>
-            </div>
+
+              <h3 className="mt-3 text-lg text-[var(--color-ink)]">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">{item.detail}</p>
+            </article>
           ))}
         </div>
       </div>

@@ -32,22 +32,19 @@ export const RevRecoverWebhookSim: React.FC = () => {
   };
 
   return (
-    <div className="rounded-[var(--radius-md)] border border-[var(--color-rule)] bg-[var(--color-paper-2)] p-4">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-medium text-[var(--color-ink-2)]">
-          Webhook Recovery Pipeline
-        </span>
-        <button
-          type="button"
-          onClick={fireWebhook}
-          className="inline-flex min-h-[34px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 font-mono text-xs text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-        >
+    <div className="ribbon-card p-5">
+      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div className="text-sm font-medium text-[var(--color-ink)]">Payment failure webhook</div>
+          <div className="text-xs text-[var(--color-muted)]">3-step signature, idempotency, and hash-chain verification</div>
+        </div>
+        <button type="button" onClick={fireWebhook} className="ribbon-pill ribbon-pill--sm">
           <Zap className="h-3.5 w-3.5 text-[var(--color-accent)]" aria-hidden="true" />
           <span>Fire Payment Failure</span>
         </button>
       </div>
 
-      <ol className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+      <ol className="ribbon-well grid grid-cols-1 gap-2.5 p-3 sm:grid-cols-3">
         {PIPELINE_STEPS.map((step, index) => {
           const passed = activeStep >= index;
           return (
@@ -56,7 +53,7 @@ export const RevRecoverWebhookSim: React.FC = () => {
               className={`rounded-[var(--radius-sm)] border p-2.5 transition-colors ${
                 passed
                   ? 'border-[var(--color-healthy-border)] bg-[var(--color-healthy-wash)]'
-                  : 'border-[var(--color-rule)] bg-[var(--color-paper)]'
+                  : 'border-[var(--color-rule)] bg-[var(--color-paper-2)]'
               }`}
             >
               <div className="flex items-center gap-1.5 font-mono text-xs font-medium">

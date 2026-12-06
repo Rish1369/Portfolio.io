@@ -47,43 +47,37 @@ export const ProjectDrawer: React.FC = () => {
 
       <div
         ref={drawerRef}
-        className="absolute inset-y-0 right-0 flex w-full max-w-2xl flex-col overflow-y-auto border-l border-[var(--color-rule-2)] bg-[var(--color-surface-solid)] p-6 sm:p-8"
+        className="absolute inset-y-0 right-0 flex w-full max-w-2xl flex-col overflow-y-auto border-l border-[var(--color-rule)] bg-[var(--color-surface-solid)] p-6 sm:p-8"
       >
         <div className="flex items-center justify-between border-b border-[var(--color-rule)] pb-4">
-          <div className="font-mono text-xs text-[var(--color-accent)]">
-            spec://{project.id}
-          </div>
+          <span className="font-mono text-xs text-[var(--color-accent)]">
+            {project.id} / {project.year}
+          </span>
           <button
             ref={closeBtnRef}
             type="button"
             onClick={() => setSelectedProjectId(null)}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-3 text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-accent)]"
+            className="ribbon-pill ribbon-pill--sm"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Close</span>
           </button>
         </div>
 
-        <div className="mt-6 space-y-6">
+        <div className="mt-6 space-y-7">
           <div>
-            <div className="flex flex-wrap gap-2 font-mono text-xs text-[var(--color-muted)]">
-              <span>{project.category}</span>
-              <span aria-hidden="true">/</span>
-              <span>{project.badge}</span>
-              <span aria-hidden="true">/</span>
-              <span>{project.year}</span>
-            </div>
-            <h2 className="mt-2 text-2xl font-semibold text-[var(--color-ink)]">{project.title}</h2>
-            <p className="mt-1 text-sm text-[var(--color-ink-2)]">{project.subtitle}</p>
+            <p className="text-xs text-[var(--color-muted)]">
+              {project.category}, {project.badge}
+            </p>
+            <h2 className="mt-2 text-3xl text-[var(--color-ink)]">{project.title}</h2>
+            <p className="mt-1.5 text-base text-[var(--color-muted)]">{project.subtitle}</p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 border-y border-[var(--color-rule)] py-4 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-4 border-y border-[var(--color-rule)] py-5 sm:grid-cols-3">
             {project.metrics.map((m) => (
               <div key={m.label}>
-                <div className="font-mono text-base font-medium tabular-nums text-[var(--color-ink)]">
-                  {m.value}
-                </div>
-                <div className="text-xs text-[var(--color-muted)]">{m.label}</div>
+                <div className="ribbon-figure text-2xl text-[var(--color-ink)]">{m.value}</div>
+                <div className="mt-0.5 text-xs text-[var(--color-muted)]">{m.label}</div>
               </div>
             ))}
           </div>
@@ -93,22 +87,22 @@ export const ProjectDrawer: React.FC = () => {
           {project.simulationType === 'revrecover-webhook' && <RevRecoverWebhookSim />}
 
           <div>
-            <h3 className="text-base font-semibold text-[var(--color-ink)]">Pipeline stages</h3>
+            <h3 className="text-xl text-[var(--color-ink)]">Pipeline stages</h3>
             <dl className="mt-3 divide-y divide-[var(--color-rule)] border-y border-[var(--color-rule)]">
               {Object.entries(project.architecture).map(([stage, detail]) => (
-                <div key={stage} className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-12 sm:gap-4">
-                  <dt className="font-mono text-xs capitalize text-[var(--color-accent)] sm:col-span-3">
+                <div key={stage} className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-12 sm:gap-4">
+                  <dt className="text-xs font-medium capitalize text-[var(--color-accent)] sm:col-span-3">
                     {stage}
                   </dt>
-                  <dd className="text-sm text-[var(--color-ink-2)] sm:col-span-9">{detail}</dd>
+                  <dd className="text-sm text-[var(--color-muted)] sm:col-span-9">{detail}</dd>
                 </div>
               ))}
             </dl>
           </div>
 
           <div>
-            <h3 className="text-base font-semibold text-[var(--color-ink)]">Verification notes</h3>
-            <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-[var(--color-ink-2)]">
+            <h3 className="text-xl text-[var(--color-ink)]">Verification notes</h3>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-[var(--color-muted)]">
               {project.keyHighlights.map((note, idx) => (
                 <li key={idx}>{note}</li>
               ))}
@@ -116,8 +110,8 @@ export const ProjectDrawer: React.FC = () => {
           </div>
 
           <div>
-            <h3 className="text-base font-semibold text-[var(--color-ink)]">Stack</h3>
-            <div className="mt-2.5 flex flex-wrap gap-1.5">
+            <h3 className="text-xl text-[var(--color-ink)]">Stack</h3>
+            <div className="mt-3 flex flex-wrap gap-2">
               {project.tech.map((tool) => (
                 <button
                   key={tool}
@@ -126,7 +120,7 @@ export const ProjectDrawer: React.FC = () => {
                     toggleStackFilter(tool);
                     setSelectedProjectId(null);
                   }}
-                  className="rounded-[4px] border border-[var(--color-rule)] bg-[var(--color-paper)] px-2 py-1 font-mono text-xs text-[var(--color-ink-2)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+                  className="rounded-full border border-[var(--color-rule)] bg-[var(--color-paper-2)] px-3 py-1 text-xs font-medium text-[var(--color-ink-2)] hover:border-[var(--color-accent-border)] hover:text-[var(--color-accent)]"
                 >
                   {tool}
                 </button>
@@ -139,7 +133,7 @@ export const ProjectDrawer: React.FC = () => {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--color-accent)] px-4 text-sm font-semibold text-[var(--color-accent-ink)] no-underline hover:bg-[var(--color-accent-deep)]"
+              className="ribbon-pill ribbon-pill--primary"
             >
               <span>View source on GitHub</span>
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -147,9 +141,9 @@ export const ProjectDrawer: React.FC = () => {
             <button
               type="button"
               onClick={() => setSelectedProjectId(null)}
-              className="inline-flex min-h-[42px] items-center rounded-[var(--radius-sm)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-4 text-sm font-medium text-[var(--color-ink)] hover:border-[var(--color-accent)]"
+              className="ribbon-pill"
             >
-              Close specification
+              Close
             </button>
           </div>
         </div>

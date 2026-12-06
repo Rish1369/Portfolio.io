@@ -37,17 +37,17 @@ export const App: React.FC = () => {
             <ContactSection />
           </main>
 
-          <footer className="relative z-[var(--z-base)] border-t border-[var(--color-rule)] bg-[var(--color-paper)] py-8 pb-24 sm:pb-10">
-            <div className="mx-auto flex w-full max-w-[var(--container)] flex-wrap items-center justify-between gap-4 px-5 text-xs text-[var(--color-muted)] sm:px-6">
-              <p className="font-mono">
-                {resumeData.personal.name} / Observability Deck / {resumeData.personal.location}
+          <footer className="relative z-[var(--z-base)] border-t border-[var(--color-rule)] py-10 pb-24 sm:pb-12">
+            <div className="mx-auto flex w-full max-w-[var(--container)] flex-wrap items-center justify-between gap-4 px-5 text-sm text-[var(--color-muted)] sm:px-8">
+              <p>
+                {resumeData.personal.name}, {resumeData.personal.location}.
               </p>
-              <nav className="flex flex-wrap gap-5" aria-label="Footer navigation">
+              <nav className="flex flex-wrap gap-6" aria-label="Footer navigation">
                 <a
                   href={resumeData.personal.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--color-ink-2)] no-underline hover:text-[var(--color-accent)]"
+                  className="text-[var(--color-muted)] no-underline hover:text-[var(--color-ink)]"
                 >
                   GitHub
                 </a>
@@ -55,7 +55,7 @@ export const App: React.FC = () => {
                   href={resumeData.personal.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--color-ink-2)] no-underline hover:text-[var(--color-accent)]"
+                  className="text-[var(--color-muted)] no-underline hover:text-[var(--color-ink)]"
                 >
                   LinkedIn
                 </a>
@@ -63,20 +63,20 @@ export const App: React.FC = () => {
                   href={resumeData.personal.leetcode}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--color-ink-2)] no-underline hover:text-[var(--color-accent)]"
+                  className="text-[var(--color-muted)] no-underline hover:text-[var(--color-ink)]"
                 >
                   LeetCode
                 </a>
                 <a
                   href="/Rishabh_Resume.pdf"
                   download="Rishabh_Kumar_Resume.pdf"
-                  className="text-[var(--color-ink-2)] no-underline hover:text-[var(--color-accent)]"
+                  className="text-[var(--color-muted)] no-underline hover:text-[var(--color-ink)]"
                 >
                   Resume PDF
                 </a>
                 <a
                   href="#hero"
-                  className="text-[var(--color-ink-2)] no-underline hover:text-[var(--color-accent)]"
+                  className="text-[var(--color-muted)] no-underline hover:text-[var(--color-ink)]"
                 >
                   Top
                 </a>

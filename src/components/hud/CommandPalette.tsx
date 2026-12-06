@@ -1,19 +1,19 @@
 import React, { useMemo, useState } from 'react';
 import { Command } from 'cmdk';
-import { ArrowRight, Box, Copy, Filter, Layers, Terminal } from 'lucide-react';
+import { ArrowRight, Copy, Download, Filter, Layers, XCircle } from 'lucide-react';
 import { projectsData } from '../../data/projectsData.ts';
 import { resumeData } from '../../data/resumeData.ts';
 import { useObservability } from '../../context/ObservabilityContext';
 import type { SectionId } from '../../types/portfolio';
 
 const SECTION_DESTINATIONS: { id: SectionId; label: string }[] = [
-  { id: 'hero', label: 'Hero Telemetry Mesh' },
-  { id: 'experience', label: 'Experience Trace Waterfall' },
-  { id: 'projects', label: 'Systems Built' },
-  { id: 'stack', label: 'Stack Cross-Filter Matrix' },
-  { id: 'repositories', label: 'Public Repositories' },
-  { id: 'record', label: 'Education and Record' },
-  { id: 'contact', label: 'Direct Contact' }
+  { id: 'hero', label: 'Overview' },
+  { id: 'experience', label: 'Work Experience' },
+  { id: 'projects', label: 'Featured Projects' },
+  { id: 'stack', label: 'Technical Skills' },
+  { id: 'repositories', label: 'GitHub Repositories' },
+  { id: 'record', label: 'Education & Achievements' },
+  { id: 'contact', label: 'Contact' }
 ];
 
 export const CommandPalette: React.FC = () => {
@@ -23,9 +23,7 @@ export const CommandPalette: React.FC = () => {
     navigateToSection,
     setSelectedProjectId,
     setActiveStackFilter,
-    copyEmail,
-    toggleWireframe,
-    wireframeMode
+    copyEmail
   } = useObservability();
 
   const [search, setSearch] = useState('');
@@ -48,17 +46,17 @@ export const CommandPalette: React.FC = () => {
         setCommandOpen(open);
         if (!open) setSearch('');
       }}
-      label="Observability Deck command palette"
+      label="Quick navigation and search"
     >
       <Command.Input
         value={search}
         onValueChange={setSearch}
-        placeholder="Type a command: goto projects, copy email, toggle wireframe, stack:ClickHouse"
+        placeholder="Jump to a section, open a project, or filter by skill..."
       />
       <Command.List>
-        <Command.Empty>No matching command or stack filter.</Command.Empty>
+        <Command.Empty>No matching section, project, or skill.</Command.Empty>
 
-        <Command.Group heading="Actions">
+        <Command.Group heading="Quick actions">
           <Command.Item
             value="copy email rishabhrai5649@gmail.com"
             onSelect={() => {
@@ -68,7 +66,7 @@ export const CommandPalette: React.FC = () => {
           >
             <span className="flex items-center gap-2">
               <Copy className="h-3.5 w-3.5 text-[var(--color-accent)]" aria-hidden="true" />
-              <span>copy email</span>
+              <span>Copy email address</span>
             </span>
             <span className="font-mono text-xs text-[var(--color-muted)]">
               {resumeData.personal.email}
@@ -76,41 +74,39 @@ export const CommandPalette: React.FC = () => {
           </Command.Item>
 
           <Command.Item
-            value="toggle wireframe shader 3d mesh"
+            value="download resume pdf"
             onSelect={() => {
-              toggleWireframe();
+              window.open('/Rishabh_Resume.pdf', '_blank');
               closeAndReset();
             }}
           >
             <span className="flex items-center gap-2">
-              <Box className="h-3.5 w-3.5 text-[var(--color-accent)]" aria-hidden="true" />
-              <span>toggle wireframe</span>
+              <Download className="h-3.5 w-3.5 text-[var(--color-accent)]" aria-hidden="true" />
+              <span>Open Resume PDF</span>
             </span>
-            <span className="font-mono text-xs text-[var(--color-muted)]">
-              {wireframeMode ? 'active' : 'standard'}
-            </span>
+            <span className="font-mono text-xs text-[var(--color-muted)]">PDF</span>
           </Command.Item>
 
           <Command.Item
-            value="clear reset stack filter"
+            value="clear reset skill filter"
             onSelect={() => {
               setActiveStackFilter(null);
               closeAndReset();
             }}
           >
             <span className="flex items-center gap-2">
-              <Terminal className="h-3.5 w-3.5 text-[var(--color-muted)]" aria-hidden="true" />
-              <span>clear stack filter</span>
+              <XCircle className="h-3.5 w-3.5 text-[var(--color-muted)]" aria-hidden="true" />
+              <span>Clear skill filter</span>
             </span>
-            <span className="font-mono text-xs text-[var(--color-muted)]">show all</span>
+            <span className="font-mono text-xs text-[var(--color-muted)]">Show all</span>
           </Command.Item>
         </Command.Group>
 
-        <Command.Group heading="Navigate (goto)">
+        <Command.Group heading="Sections">
           {SECTION_DESTINATIONS.map((sec) => (
             <Command.Item
               key={sec.id}
-              value={`goto ${sec.id} ${sec.label}`}
+              value={`go to ${sec.id} ${sec.label}`}
               onSelect={() => {
                 navigateToSection(sec.id);
                 closeAndReset();
@@ -118,18 +114,18 @@ export const CommandPalette: React.FC = () => {
             >
               <span className="flex items-center gap-2">
                 <ArrowRight className="h-3.5 w-3.5 text-[var(--color-muted)]" aria-hidden="true" />
-                <span>goto {sec.id}</span>
+                <span>{sec.label}</span>
               </span>
-              <span className="font-mono text-xs text-[var(--color-muted)]">{sec.label}</span>
+              <span className="font-mono text-xs text-[var(--color-muted)]">#{sec.id}</span>
             </Command.Item>
           ))}
         </Command.Group>
 
-        <Command.Group heading="Inspect project (goto)">
+        <Command.Group heading="Projects">
           {projectsData.map((proj) => (
             <Command.Item
               key={proj.id}
-              value={`goto ${proj.id} ${proj.title} ${proj.category}`}
+              value={`project ${proj.id} ${proj.title} ${proj.category}`}
               onSelect={() => {
                 navigateToSection('projects');
                 setSelectedProjectId(proj.id);
@@ -138,29 +134,29 @@ export const CommandPalette: React.FC = () => {
             >
               <span className="flex items-center gap-2">
                 <Layers className="h-3.5 w-3.5 text-[var(--color-accent)]" aria-hidden="true" />
-                <span>goto {proj.title}</span>
+                <span>{proj.title}</span>
               </span>
               <span className="font-mono text-xs text-[var(--color-muted)]">{proj.year}</span>
             </Command.Item>
           ))}
         </Command.Group>
 
-        <Command.Group heading="Cross-filter stack (stack:<tool>)">
+        <Command.Group heading="Filter by skill">
           {allTools.map((tool) => (
             <Command.Item
               key={tool}
-              value={`stack:${tool} filter ${tool}`}
+              value={`skill ${tool} filter ${tool}`}
               onSelect={() => {
                 setActiveStackFilter(tool);
                 navigateToSection('projects');
                 closeAndReset();
               }}
             >
-              <span className="flex items-center gap-2 font-mono text-xs">
+              <span className="flex items-center gap-2">
                 <Filter className="h-3.5 w-3.5 text-[var(--color-healthy)]" aria-hidden="true" />
-                <span>stack:{tool}</span>
+                <span>{tool}</span>
               </span>
-              <span className="font-mono text-xs text-[var(--color-muted)]">filter deck</span>
+              <span className="font-mono text-xs text-[var(--color-muted)]">Filter</span>
             </Command.Item>
           ))}
         </Command.Group>
